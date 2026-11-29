@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "project": "SafeMind-IPV",
+    "author": "Dr. Shakiba Mahvash, MD",
+    "n_samples": 2500,
+    "seed": 20261129,
+    "data_source": "Synthetic epidemiological cohort calibrated to published WHO & IPV-mental health literature (educational & research prototype)"
+  },
+  "prevalence": {
+    "any_ipv": 0.4092,
+    "overall_mental_illness": 0.2568,
+    "mental_illness_given_ipv": 0.4379,
+    "mental_illness_no_ipv": 0.1313,
+    "subtypes": {
+      "hark_humiliation": 0.1732,
+      "hark_afraid": 0.1352,
+      "hark_physical": 0.1168,
+      "hark_sexual": 0.068,
+      "economic_control": 0.1612
+    }
+  },
+  "model": {
+    "type": "Multivariable Logistic Regression (IRLS, L2=1e-4)",
+    "intercept": -2.2007,
+    "coefficients": [
+      {
+        "key": "hark_humiliation",
+        "label": "Psychological Abuse / Humiliation (HARK-H)",
+        "beta": 0.8851,
+        "se": 0.1285,
+        "aor": 2.42,
+        "ci_low": 1.88,
+        "ci_high": 3.12,
+        "p_value": 0.0,
+        "prevalence": 0.1732
+      },
+      {
+        "key": "hark_afraid",
+        "label": "Fear of Partner / Coercive Threat (HARK-A)",
+        "beta": 1.0761,
+        "se": 0.1446,
+        "aor": 2.93,
+        "ci_low": 2.21,
+        "ci_high": 3.89,
+        "p_value": 0.0,
+        "prevalence": 0.1352
+      },
+      {
+        "key": "hark_sexual",
+        "label": "Sexual Violence / Coercion (HARK-R)",
+        "beta": 1.2839,
+        "se": 0.2029,
+        "aor": 3.61,
+        "ci_low": 2.43,
+        "ci_high": 5.37,
+        "p_value": 0.0,
+        "prevalence": 0.068
+      },
+      {
+        "key": "hark_physical",
+        "label": "Physical Violence (HARK-K)",
+        "beta": 0.9723,
+        "se": 0.1582,
+        "aor": 2.64,
+        "ci_low": 1.94,
+        "ci_high": 3.61,
+        "p_value": 0.0,
+        "prevalence": 0.1168
+      },
+      {
+        "key": "economic_control",
+        "label": "Economic Abuse / Financial Restriction",
+        "beta": 0.7311,
+        "se": 0.1328,
+        "aor": 2.08,
+        "ci_low": 1.6,
+        "ci_high": 2.69,
+        "p_value": 0.0,
+        "prevalence": 0.1612
+      },
+      {
+        "key": "childhood_violence",
+        "label": "Childhood Exposure to Family Violence",
+        "beta": 0.6298,
+        "se": 0.121,
+        "aor": 1.88,
+        "ci_low": 1.48,
+        "ci_high": 2.38,
+        "p_value": 0.0,
+        "prevalence": 0.2204
+      },
+      {
+        "key": "partner_substance",
+        "label": "Partner Substance / Alcohol Misuse",
+        "beta": 0.4963,
+        "se": 0.1398,
+        "aor": 1.64,
+        "ci_low": 1.25,
+        "ci_high": 2.16,
+        "p_value": 0.00039,
+        "prevalence": 0.1496
+      },
+      {
+        "key": "low_social_support",
+        "label": "Low Social / Family Support",
+        "beta": 0.6584,
+        "se": 0.1101,
+        "aor": 1.93,
+        "ci_low": 1.56,
+        "ci_high": 2.4,
+        "p_value": 0.0,
+        "prevalence": 0.3256
+      },
+      {
+        "key": "unemployed_dependent",
+        "label": "Financial Dependence / Unemployment",
+        "beta": 0.1946,
+        "se": 0.1115,
+        "aor": 1.21,
+        "ci_low": 0.98,
+        "ci_high": 1.51,
+        "p_value": 0.08088,
+        "prevalence": 0.4536
+      },
+      {
+        "key": "higher_education",
+        "label": "Higher Education (University Degree \u2014 Protective)",
+        "beta": -0.4807,
+        "se": 0.1153,
+        "aor": 0.62,
+        "ci_low": 0.49,
+        "ci_high": 0.78,
+        "p_value": 3e-05,
+        "prevalence": 0.414
+      }
+    ],
+    "cv_5fold_auc": 0.7762,
+    "fold_aucs": [
+      0.7784,
+      0.787,
+      0.7472,
+      0.7844,
+      0.7879
+    ],
+    "brier_score": 0.143,
+    "threshold_35": {
+      "threshold": 0.35,
+      "sensitivity": 0.5483,
+      "specificity": 0.8714,
+      "ppv": 0.5956,
+      "npv": 0.8481
+    },
+    "threshold_50": {
+      "threshold": 0.5,
+      "sensitivity": 0.3988,
+      "specificity": 0.9478,
+      "ppv": 0.7252,
+      "npv": 0.8202
+    },
+    "roc_curve": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0011,
+        "tpr": 0.0265
+      },
+      {
+        "fpr": 0.0011,
+        "tpr": 0.0623
+      },
+      {
+        "fpr": 0.0022,
+        "tpr": 0.0903
+      },
+      {
+        "fpr": 0.0032,
+        "tpr": 0.1215
+      },
+      {
+        "fpr": 0.0043,
+        "tpr": 0.1511
+      },
+      {
+        "fpr": 0.0054,
+        "tpr": 0.1807
+      },
+      {
+        "fpr": 0.0097,
+        "tpr": 0.2025
+      },
+      {
+        "fpr": 0.0113,
+        "tpr": 0.2321
+      },
+      {
+        "fpr": 0.014,
+        "tpr": 0.2586
+      },
+      {
+        "fpr": 0.0178,
+        "tpr": 0.285
+      },
+      {
+        "fpr": 0.021,
+        "tpr": 0.31
+      },
+      {
+        "fpr": 0.0291,
+        "tpr": 0.324
+      },
+      {
+        "fpr": 0.0344,
+        "tpr": 0.3442
+      },
+      {
+        "fpr": 0.0409,
+        "tpr": 0.3598
+      },
+      {
+        "fpr": 0.0474,
+        "tpr": 0.3847
+      },
+      {
+        "fpr": 0.0527,
+        "tpr": 0.4019
+      },
+      {
+        "fpr": 0.0565,
+        "tpr": 0.4237
+      },
+      {
+        "fpr": 0.0614,
+        "tpr": 0.4486
+      },
+      {
+        "fpr": 0.0727,
+        "tpr": 0.4688
+      },
+      {
+        "fpr": 0.0818,
+        "tpr": 0.4829
+      },
+      {
+        "fpr": 0.0931,
+        "tpr": 0.4922
+      },
+      {
+        "fpr": 0.1033,
+        "tpr": 0.5093
+      },
+      {
+        "fpr": 0.1179,
+        "tpr": 0.5343
+      },
+      {
+        "fpr": 0.1356,
+        "tpr": 0.5514
+      },
+      {
+        "fpr": 0.1512,
+        "tpr": 0.5654
+      },
+      {
+        "fpr": 0.1642,
+        "tpr": 0.5841
+      },
+      {
+        "fpr": 0.1781,
+        "tpr": 0.595
+      },
+      {
+        "fpr": 0.1954,
+        "tpr": 0.6215
+      },
+      {
+        "fpr": 0.2088,
+        "tpr": 0.634
+      },
+      {
+        "fpr": 0.2277,
+        "tpr": 0.6526
+      },
+      {
+        "fpr": 0.254,
+        "tpr": 0.6745
+      },
+      {
+        "fpr": 0.2734,
+        "tpr": 0.69
+      },
+      {
+        "fpr": 0.3127,
+        "tpr": 0.7181
+      },
+      {
+        "fpr": 0.3558,
+        "tpr": 0.7445
+      },
+      {
+        "fpr": 0.401,
+        "tpr": 0.7664
+      },
+      {
+        "fpr": 0.4473,
+        "tpr": 0.7944
+      },
+      {
+        "fpr": 0.4871,
+        "tpr": 0.8053
+      },
+      {
+        "fpr": 0.5312,
+        "tpr": 0.824
+      },
+      {
+        "fpr": 0.6938,
+        "tpr": 0.9112
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "calibration": [
+      {
+        "bin": 1,
+        "n": 312,
+        "mean_predicted": 0.0655,
+        "observed_rate": 0.0577
+      },
+      {
+        "bin": 2,
+        "n": 312,
+        "mean_predicted": 0.0947,
+        "observed_rate": 0.125
+      },
+      {
+        "bin": 3,
+        "n": 312,
+        "mean_predicted": 0.1156,
+        "observed_rate": 0.1474
+      },
+      {
+        "bin": 4,
+        "n": 312,
+        "mean_predicted": 0.1474,
+        "observed_rate": 0.1506
+      },
+      {
+        "bin": 5,
+        "n": 312,
+        "mean_predicted": 0.1985,
+        "observed_rate": 0.1603
+      },
+      {
+        "bin": 6,
+        "n": 312,
+        "mean_predicted": 0.2717,
+        "observed_rate": 0.2596
+      },
+      {
+        "bin": 7,
+        "n": 312,
+        "mean_predicted": 0.4127,
+        "observed_rate": 0.4006
+      },
+      {
+        "bin": 8,
+        "n": 316,
+        "mean_predicted": 0.7403,
+        "observed_rate": 0.7468
+      }
+    ],
+    "fairness_audit": [
+      {
+        "subgroup": "Age 18\u201329",
+        "n": 833,
+        "outcome_rate": 0.2581,
+        "auc": 0.761,
+        "sensitivity_at_35": 0.5163,
+        "specificity_at_35": 0.8738
+      },
+      {
+        "subgroup": "Age 30\u201344",
+        "n": 1351,
+        "outcome_rate": 0.262,
+        "auc": 0.7821,
+        "sensitivity_at_35": 0.5621,
+        "specificity_at_35": 0.8766
+      },
+      {
+        "subgroup": "Age 45\u201365",
+        "n": 316,
+        "outcome_rate": 0.231,
+        "auc": 0.7937,
+        "sensitivity_at_35": 0.5753,
+        "specificity_at_35": 0.8436
+      },
+      {
+        "subgroup": "Urban Residence",
+        "n": 1792,
+        "outcome_rate": 0.2455,
+        "auc": 0.7785,
+        "sensitivity_at_35": 0.5273,
+        "specificity_at_35": 0.8772
+      },
+      {
+        "subgroup": "Rural Residence",
+        "n": 708,
+        "outcome_rate": 0.2853,
+        "auc": 0.7695,
+        "sensitivity_at_35": 0.5941,
+        "specificity_at_35": 0.8557
+      },
+      {
+        "subgroup": "University Degree",
+        "n": 1035,
+        "outcome_rate": 0.1826,
+        "auc": 0.7451,
+        "sensitivity_at_35": 0.3862,
+        "specificity_at_35": 0.9255
+      },
+      {
+        "subgroup": "No University Degree",
+        "n": 1465,
+        "outcome_rate": 0.3092,
+        "auc": 0.7758,
+        "sensitivity_at_35": 0.6159,
+        "specificity_at_35": 0.8261
+      }
+    ]
+  }
+}

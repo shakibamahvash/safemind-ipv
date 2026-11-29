@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeMind-IPV — Iran-First &amp; EU-Ready Explainable AI for Domestic Violence &amp; Mental Health</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #1d4ed8;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Roboto, "Vazirmatn", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .disclaimer-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      padding: 8px 20px;
+      text-align: center;
+    }
+    .disclaimer-bar strong { color: #5eead4; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand h1 span { color: var(--primary); }
+    .brand p { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .author-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .author-pill strong { color: var(--text); }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary-dark);
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #ffffff; }
+    nav.tabs {
+      max-width: 1180px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    main { max-width: 1180px; margin: 18px auto 48px; padding: 0 24px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .card h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 16px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .vignettes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .v-btn {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .v-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .toggle-item:hover { background: var(--surface-muted); }
+    .toggle-item.checked { background: #f0fdfa; border-color: #5eead4; }
+    .toggle-item.protective.checked { background: #eff6ff; border-color: #93c5fd; }
+    .toggle-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .toggle-label { font-size: 13.5px; font-weight: 600; display: block; }
+    .toggle-hint { font-size: 12px; color: var(--text-muted); display: block; }
+    .risk-box { border-radius: 12px; padding: 18px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .risk-low { background: var(--ok-bg); border-color: #86efac; }
+    .risk-mod { background: var(--warn-bg); border-color: #fcd34d; }
+    .risk-high { background: var(--danger-bg); border-color: #fca5a5; }
+    .risk-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .risk-pct { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; }
+    .risk-badge {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.85); border: 1px solid currentColor;
+    }
+    .risk-low .risk-pct, .risk-low .risk-badge { color: var(--ok); }
+    .risk-mod .risk-pct, .risk-mod .risk-badge { color: var(--warn); }
+    .risk-high .risk-pct, .risk-high .risk-badge { color: var(--danger); }
+    .meter-track { height: 10px; background: rgba(15,23,42,0.1); border-radius: 999px; overflow: hidden; margin: 10px 0 8px; }
+    .meter-fill { height: 100%; transition: width 0.25s ease; border-radius: 999px; }
+    .risk-low .meter-fill { background: var(--ok); }
+    .risk-mod .meter-fill { background: var(--warn); }
+    .risk-high .meter-fill { background: var(--danger); }
+    .lives-list { list-style: none; }
+    .lives-list li {
+      padding: 9px 12px;
+      border-inline-start: 3px solid var(--primary);
+      background: var(--surface-muted);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .lives-list li strong { color: var(--primary-dark); }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .kpi .k-val { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .kpi .k-lbl { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: start; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-muted); font-weight: 700; font-size: 12px; }
+    .svg-wrap { width: 100%; overflow-x: auto; margin-top: 8px; direction: ltr; }
+    .callout {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px;
+      padding: 12px 14px; font-size: 13px; color: #134e4a; margin-top: 12px;
+    }
+    .callout.warn { background: var(--warn-bg); border-color: #fde68a; color: #78350f; }
+    .context-switch {
+      display: inline-flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .ctx-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface-muted); color: var(--text-muted); cursor: pointer;
+    }
+    .ctx-pill.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    footer { text-align: center; font-size: 12.5px; color: var(--text-muted); padding: 20px; border-top: 1px solid var(--border); background: var(--surface); }
+  </style>
+</head>
+<body>
+  <div class="disclaimer-bar" id="disclaimer-bar"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SafeMind-<span>IPV</span></h1>
+        <p id="brand-sub"></p>
+      </div>
+      <div class="header-actions">
+        <div class="author-pill" id="author-pill"></div>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="btn-fa" onclick="setLang('fa')">فارسی</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="screener" id="tab-lbl-1"></button>
+    <button class="tab-btn" data-tab="epidemiology" id="tab-lbl-2"></button>
+    <button class="tab-btn" data-tab="eu" id="tab-lbl-3"></button>
+  </nav>
+
+  <main>
+    <!-- TAB 1 -->
+    <section id="tab-screener" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="t1-input-title"></h2>
+          <p class="subtitle" id="t1-input-sub"></p>
+          <div class="vignettes" id="vignette-bar"></div>
+          <h3 id="t1-ipv-h"></h3>
+          <div id="ipv-inputs"></div>
+          <h3 id="t1-soc-h"></h3>
+          <div id="social-inputs"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 id="t1-res-title"></h2>
+            <p class="subtitle" id="t1-res-sub"></p>
+            <div id="risk-box" class="risk-box risk-low">
+              <div class="risk-header">
+                <div class="risk-pct" id="risk-pct">0%</div>
+                <span class="risk-badge" id="risk-badge"></span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="meter-fill" style="width:10%"></div></div>
+              <div id="risk-summary" style="font-size:13px;"></div>
+            </div>
+
+            <h3 id="t1-xai-h"></h3>
+            <p class="subtitle" id="t1-xai-sub" style="margin-bottom:6px;"></p>
+            <div id="waterfall-svg" class="svg-wrap"></div>
+          </div>
+
+          <div class="card">
+            <h2 id="t1-lives-title"></h2>
+            <p class="subtitle" id="t1-lives-sub"></p>
+            <div class="context-switch">
+              <button class="ctx-pill active" id="ctx-iran" onclick="setContext('iran')"></button>
+              <button class="ctx-pill" id="ctx-eu" onclick="setContext('eu')"></button>
+            </div>
+            <ul id="lives-list" class="lives-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-epidemiology" class="tab-panel">
+      <div class="card">
+        <h2 id="t2-sib-title"></h2>
+        <p class="subtitle" id="t2-sib-sub"></p>
+        <div class="kpi-row" id="sib-kpi-row"></div>
+        <div class="callout" id="sib-callout"></div>
+      </div>
+
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="card">
+        <h2 id="t2-aor-title"></h2>
+        <p class="subtitle" id="t2-aor-sub"></p>
+        <div id="forest-svg" class="svg-wrap"></div>
+        <div style="overflow-x:auto;">
+          <table id="aor-table">
+            <thead><tr id="aor-head"></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="t2-roc-title"></h2>
+          <p class="subtitle" id="t2-roc-sub"></p>
+          <div id="roc-svg" class="svg-wrap"></div>
+        </div>
+        <div class="card">
+          <h2 id="t2-cal-title"></h2>
+          <p class="subtitle" id="t2-cal-sub"></p>
+          <div id="cal-svg" class="svg-wrap"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 id="t2-fair-title"></h2>
+        <p class="subtitle" id="t2-fair-sub"></p>
+        <div style="overflow-x:auto;">
+          <table id="fairness-table">
+            <thead><tr id="fair-head"></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="callout warn" id="fairness-callout"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IRAN-TO-EU REGULATORY ARCHITECTURE -->
+    <section id="tab-eu" class="tab-panel">
+      <div class="card">
+        <h2 id="t3-iran-title"></h2>
+        <p class="subtitle" id="t3-iran-sub"></p>
+        <ul class="lives-list" id="t3-iran-list"></ul>
+      </div>
+
+      <div class="card">
+        <h2 id="t3-reg-title"></h2>
+        <p class="subtitle" id="t3-reg-sub"></p>
+        <div style="overflow-x:auto;">
+          <table id="reg-table">
+            <thead><tr id="reg-head"></tr></thead>
+            <tbody id="reg-body"></tbody>
+          </table>
+        </div>
+        <div class="callout" id="t3-callout"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="t3-road-title"></h2>
+        <ul class="lives-list" id="t3-road-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-txt"></footer>
+
+  <script>
+    const ARTIFACTS = {
+      meta: { n_samples: 2500, seed: 20261129 },
+      prevalence: { any_ipv: 0.4092, overall_mental_illness: 0.2568, mental_illness_given_ipv: 0.4379, mental_illness_no_ipv: 0.1313 },
+      model: {
+        intercept: -2.2007, cv_5fold_auc: 0.7762, brier_score: 0.143,
+        coefficients: [
+          { key: "hark_humiliation", group: "ipv", en: "Psychological Abuse / Humiliation (HARK-H)", fa: "خشونت روانی و تحقیر (HARK-H)", hint_en: "Humiliated, belittled, or emotionally abused by partner", hint_fa: "تحقیر، سرزنش مداوم یا آزار عاطفی توسط همسر در یک سال گذشته", beta: 0.8851, aor: 2.42, ci_low: 1.88, ci_high: 3.12, p_value: 0.0, prevalence: 0.1732 },
+          { key: "hark_afraid", group: "ipv", en: "Fear of Partner / Coercive Threat (HARK-A)", fa: "ترس از همسر یا تهدید (HARK-A)", hint_en: "Felt afraid of partner or ex-partner in past year", hint_fa: "احساس ترس از همسر یا تهدید به آسیب در یک سال گذشته", beta: 1.0761, aor: 2.93, ci_low: 2.21, ci_high: 3.89, p_value: 0.0, prevalence: 0.1352 },
+          { key: "hark_sexual", group: "ipv", en: "Sexual Violence / Coercion (HARK-R)", fa: "خشونت یا اجبار جنسی (HARK-R)", hint_en: "Pressured or forced into sexual activity by partner", hint_fa: "اجبار یا فشار برای رابطه جنسی بدون رضایت", beta: 1.2839, aor: 3.61, ci_low: 2.43, ci_high: 5.37, p_value: 0.0, prevalence: 0.068 },
+          { key: "hark_physical", group: "ipv", en: "Physical Violence (HARK-K)", fa: "خشونت فیزیکی (HARK-K)", hint_en: "Hit, slapped, kicked, or physically hurt by partner", hint_fa: "ضرب‌وشتم، هل دادن یا آسیب جسمی توسط همسر", beta: 0.9723, aor: 2.64, ci_low: 1.94, ci_high: 3.61, p_value: 0.0, prevalence: 0.1168 },
+          { key: "economic_control", group: "ipv", en: "Economic Abuse / Financial Restriction", fa: "خشونت اقتصادی و محدودیت مالی", hint_en: "Restricted from work, income, or essential household funds", hint_fa: "ممانعت از اشتغال یا محدود کردن دسترسی به منابع مالی ضروری", beta: 0.7311, aor: 2.08, ci_low: 1.60, ci_high: 2.69, p_value: 0.0, prevalence: 0.1612 },
+          { key: "childhood_violence", group: "social", en: "Childhood Exposure to Family Violence", fa: "سابقه خشونت خانوادگی در کودکی", hint_en: "Witnessed or experienced domestic violence during childhood", hint_fa: "مشاهده یا تجربه خشونت خانگی در دوران کودکی", beta: 0.6298, aor: 1.88, ci_low: 1.48, ci_high: 2.38, p_value: 0.0, prevalence: 0.2204 },
+          { key: "partner_substance", group: "social", en: "Partner Substance / Alcohol Misuse", fa: "مصرف مواد یا الکل در همسر", hint_en: "Partner has problematic alcohol or substance use", hint_fa: "سابقه مصرف مواد مخدر یا الکل در همسر", beta: 0.4963, aor: 1.64, ci_low: 1.25, ci_high: 2.16, p_value: 0.00039, prevalence: 0.1496 },
+          { key: "low_social_support", group: "social", en: "Low Social / Family Support", fa: "حمایت اجتماعی و خانوادگی پایین", hint_en: "Isolated or lacking trusted family/community support", hint_fa: "انزوای اجتماعی یا نبود شبکه حمایتی مطمئن در خانواده و دوستان", beta: 0.6584, aor: 1.93, ci_low: 1.56, ci_high: 2.40, p_value: 0.0, prevalence: 0.3256 },
+          { key: "unemployed_dependent", group: "social", en: "Financial Dependence / Unemployment", fa: "وابستگی مالی یا عدم اشتغال", hint_en: "Economically dependent on partner or unemployed", hint_fa: "وابستگی اقتصادی کامل به همسر یا بیکاری", beta: 0.1946, aor: 1.21, ci_low: 0.98, ci_high: 1.51, p_value: 0.08088, prevalence: 0.4536 },
+          { key: "higher_education", group: "social", protective: true, en: "Higher Education (University Degree — Protective)", fa: "تحصیلات دانشگاهی (عامل محافظتی)", hint_en: "Completed university degree (lower baseline odds)", hint_fa: "دارای مدرک دانشگاهی (همراه با نسبت شانس پایه کمتر)", beta: -0.4807, aor: 0.62, ci_low: 0.49, ci_high: 0.78, p_value: 0.00003, prevalence: 0.414 }
+        ],
+        roc_curve: [
+          {fpr:0,tpr:0},{fpr:0.0011,tpr:0.0623},{fpr:0.0043,tpr:0.1511},{fpr:0.0113,tpr:0.2321},
+          {fpr:0.021,tpr:0.31},{fpr:0.0409,tpr:0.3598},{fpr:0.0565,tpr:0.4237},{fpr:0.0818,tpr:0.4829},
+          {fpr:0.1179,tpr:0.5343},{fpr:0.1642,tpr:0.5841},{fpr:0.2088,tpr:0.634},{fpr:0.254,tpr:0.6745},
+          {fpr:0.3127,tpr:0.7181},{fpr:0.401,tpr:0.7664},{fpr:0.4871,tpr:0.8053},{fpr:0.6938,tpr:0.9112},{fpr:1,tpr:1}
+        ],
+        calibration: [
+          {bin:1,n:312,mean_predicted:0.0655,observed_rate:0.0577},{bin:2,n:312,mean_predicted:0.0947,observed_rate:0.125},
+          {bin:3,n:312,mean_predicted:0.1156,observed_rate:0.1474},{bin:4,n:312,mean_predicted:0.1474,observed_rate:0.1506},
+          {bin:5,n:312,mean_predicted:0.1985,observed_rate:0.1603},{bin:6,n:312,mean_predicted:0.2717,observed_rate:0.2596},
+          {bin:7,n:312,mean_predicted:0.4127,observed_rate:0.4006},{bin:8,n:316,mean_predicted:0.7403,observed_rate:0.7468}
+        ],
+        fairness_audit: [
+          {subgroup:"Age 18–29",subgroup_fa:"سنین ۱۸ تا ۲۹",n:833,outcome_rate:0.2581,auc:0.761,sensitivity_at_35:0.5163,specificity_at_35:0.8738},
+          {subgroup:"Age 30–44",subgroup_fa:"سنین ۳۰ تا ۴۴",n:1351,outcome_rate:0.262,auc:0.7821,sensitivity_at_35:0.5621,specificity_at_35:0.8766},
+          {subgroup:"Age 45–65",subgroup_fa:"سنین ۴۵ تا ۶۵",n:316,outcome_rate:0.231,auc:0.7937,sensitivity_at_35:0.5753,specificity_at_35:0.8436},
+          {subgroup:"Urban Residence",subgroup_fa:"ساکن شهر",n:1792,outcome_rate:0.2455,auc:0.7785,sensitivity_at_35:0.5273,specificity_at_35:0.8772},
+          {subgroup:"Rural Residence",subgroup_fa:"ساکن روستا",n:708,outcome_rate:0.2853,auc:0.7695,sensitivity_at_35:0.5941,specificity_at_35:0.8557},
+          {subgroup:"University Degree",subgroup_fa:"تحصیلات دانشگاهی",n:1035,outcome_rate:0.1826,auc:0.7451,sensitivity_at_35:0.3862,specificity_at_35:0.9255},
+          {subgroup:"No University Degree",subgroup_fa:"بدون مدرک دانشگاهی",n:1465,outcome_rate:0.3092,auc:0.7758,sensitivity_at_35:0.6159,specificity_at_35:0.8261}
+        ]
+      }
+    };
+
+    const I18N = {
+      en: {
+        disclaimer: "<strong>Research &amp; Educational Prototype (Iran-First, EU-Ready):</strong> Calibrated on a synthetic cohort (N = 2,500). 100% offline client-side execution with zero PII storage (GDPR Art. 25 aligned). Not a CE-marked medical device under EU MDR.",
+        brandSub: "Iran-First Bilingual Explainable AI Prototype for Domestic Violence &amp; Mental Illness — Architected for EU Expansion",
+        author: "Created by <strong>Dr. Shakiba Mahvash, MD</strong> &bull; Isfahan Univ. of Medical Sciences",
+        tabs: ["1. Clinical Risk & XAI Screener", "2. Epidemiology, Validation & Fairness", "3. Iran Deployment & EU Regulatory Expansion"],
+        t1InputTitle: "Primary Care Screening Inputs",
+        t1InputSub: "Designed for Iranian PHC clinics (and adaptable to EU primary care). Select indicators or test a clinical vignette.",
+        vignettes: [["low","Vignette A: Low-Risk"],["mod","Vignette B: Psychological & Economic"],["high","Vignette C: High-Risk Multi-IPV"],["reset","Reset"]],
+        t1IpvH: "IPV Screening (HARK + Economic Control)",
+        t1SocH: "Psychosocial & Sociodemographic Factors",
+        t1ResTitle: "Explainable AI Risk Assessment",
+        t1ResSub: "Modeled probability of comorbid moderate-to-severe depression, anxiety, or trauma distress (PHQ-9 &ge; 10 or GAD-7 &ge; 10).",
+        t1XaiH: "Per-Patient Feature Attribution (SHAP-Style Log-Odds)",
+        t1XaiSub: "Red bars push risk above cohort baseline (25.7%); teal bars reduce risk.",
+        t1LivesTitle: "WHO LIVES Trauma-Informed Action Guide",
+        t1LivesSub: "Switch care pathway between Iranian Primary Healthcare (PHC) and EU/UK Expansion Context:",
+        ctxIran: "Iran Primary Care & 123 Pathway",
+        ctxEu: "EU / UK Expansion Pathway (Research)",
+        t2SibTitle: "Empirical Foundation: Isfahan SIB Primary Care Study (N = 1,320)",
+        t2SibSub: "From Dr. Shakiba Mahvash's original cross-sectional study of women aged 30–59 in the Iranian Integrated Health System (SIB), Isfahan — assessing IPV and 6 past-month psychological distress indicators (anxiety, restlessness, irritability, sadness, worthlessness, daily activity difficulty).",
+        sibCallout: "<strong>Why This Matters:</strong> Nearly two-thirds (65.8%) of middle-aged women in Isfahan's SIB primary care cohort reported IPV, with extreme odds of comorbid anxiety (OR 25.29), sadness (OR 9.52), and restlessness (OR 6.93). The interactive model below demonstrates a privacy-preserving, explainable AI screening architecture trained on a separate synthetic cohort (N = 2,500) to avoid exposing real patient records while preparing for ethics-approved validation.",
+        t2AorTitle: "Interactive Prototype Model: Multivariable Adjusted Odds Ratios (Synthetic Cohort, N = 2,500)",
+        t2AorSub: "Exact IRLS logistic regression fitted on the literature-calibrated synthetic cohort (N = 2,500).",
+        aorHead: ["Factor","Prev.","aOR","95% CI","p-value"],
+        t2RocTitle: "5-Fold Stratified CV ROC Curve",
+        t2RocSub: "Out-of-fold discrimination across 5 stratified folds (AUC = 0.776; Brier = 0.143).",
+        t2CalTitle: "Calibration Plot (Predicted vs. Observed)",
+        t2CalSub: "Agreement between predicted probability octiles and observed mental illness rates.",
+        t2FairTitle: "Responsible AI: Subgroup Fairness Audit (Threshold 0.35)",
+        t2FairSub: "Evaluates discrimination and sensitivity across age, urban/rural, and education subgroups.",
+        fairHead: ["Subgroup","n","Outcome Rate","ROC-AUC","Sens @ 0.35","Spec @ 0.35"],
+        fairCallout: "<strong>Key Algorithmic Fairness Finding:</strong> While AUC stays stable across all groups (0.745–0.794), sensitivity at a fixed 0.35 cutoff drops for university-educated women (38.6% vs. 61.6%) because higher education has a protective coefficient (aOR 0.62). Under human-in-the-loop oversight (EU AI Act Art. 14), any positive IPV screen must trigger direct clinical inquiry regardless of sociodemographic score.",
+        t3IranTitle: "Why Iran-First? Local Clinical Utility & Offline Safety",
+        t3IranSub: "Built directly from frontline clinical experience in Isfahan Province (MOHME Tarh service) and Iranian IPV epidemiology.",
+        t3IranList: [
+          ["Offline-First for Low-Bandwidth PHC Clinics:", "Runs 100% locally in any browser (Khaneh-ye Behdasht / urban health centers) with zero server calls, zero internet dependency after load, and zero risk of survivor data leakage."],
+          ["Bilingual English / Persian (RTL):", "Supports Persian-speaking physicians and community health workers in Iran while remaining immediately inspectable by international epidemiology faculty in Europe."],
+          ["Local Referral Integration:", "Maps WHO LIVES trauma-informed steps directly to Iranian MOHME mental health psychologists (Karshenas-e Salamat-e Ravan) and Social Emergency 123 (Orzhans-e Ejtemaei)."]
+        ],
+        t3RegTitle: "EU Expansion Architecture: EU AI Act, EU MDR & GDPR Readiness",
+        t3RegSub: "Designed from Day 1 to respect strict European medical-AI boundaries while establishing a transparent pathway for M.Sc. thesis validation in the EU.",
+        regHead: ["EU Framework","Current Research Prototype Status","Requirement Before Any EU Clinical Deployment"],
+        regRows: [
+          ["EU MDR (2017/745)","Explicitly scoped as a non-CE-marked research & educational prototype (not Software as a Medical Device / SaMD).","Prospective clinical evaluation, QMS (ISO 13485), and Class IIa+ CE conformity assessment via a Notified Body."],
+          ["EU AI Act (2024/1689)","Complies with Art. 50 transparency & explainable human-in-the-loop design; no automated clinical decision-making.","Full Annex III High-Risk AI technical file, risk management system, post-market monitoring, and bias governance."],
+          ["GDPR (2016/679)","Privacy-by-Design (Art. 25): 100% client-side execution, zero PII stored, zero cookies, zero cross-border data transfer.","Data Protection Impact Assessment (DPIA) and ethics/IRB approval when integrating with EU EHR or hospital cohorts."],
+          ["Istanbul Convention & UK NHS","Uses UK NHS-validated HARK items + WHO LIVES guidance, directly extensible to German, Belgian, and NHS primary care.","Domain recalibration on local European cohorts (e.g., Germany, Belgium, UK) and local safeguarding pathway mapping (e.g., NHS IRIS)."]
+        ],
+        t3Callout: "<strong>Strategic Academic Value:</strong> Starting with an ethical, zero-PII Iran-first prototype and engineering explicit EU MDR / AI Act / GDPR guardrails demonstrates both real-world global health impact and European regulatory maturity.",
+        t3RoadTitle: "Three-Phase Iran-to-EU Validation Roadmap",
+        t3RoadList: [
+          ["Phase 1 (Live Prototype — Iran Focus):", "Bilingual EN/FA offline-first tool calibrated to WHO & Iranian IPV literature, open-sourced on GitHub (shakibamahvash/safemind-ipv) with reproducible Python IRLS pipeline and fairness audit."],
+          ["Phase 2 (M.Sc. Thesis — Cross-Population Calibration):", "Externally validate and recalibrate coefficients using ethics-approved Iranian primary care data and European epidemiological cohorts (e.g., LMU Munich / Ghent / UK cohorts), testing decision-curve net benefit."],
+          ["Phase 3 (EU / UK Clinical Research Governance):", "Co-design clinician usability studies under EU AI Act human-oversight standards and NHS Caldicott principles before any clinical pilot."]
+        ],
+        footer: "SafeMind-IPV &bull; Dr. Shakiba Mahvash, MD (github.com/shakibamahvash/safemind-ipv) &bull; Research &amp; Educational Prototype — Not a Medical Device"
+      },
+      fa: {
+        disclaimer: "<strong>نسخه پژوهشی و آموزشی (طراحی‌شده برای ایران با قابلیت توسعه به اتحادیه اروپا):</strong> آموزش‌دیده بر روی داده‌های شبیه‌سازی‌شده (۲۵۰۰ نمونه). اجرای ۱۰۰٪ آفلاین روی مرورگر بدون ذخیره یا ارسال هیچ‌گونه اطلاعات بیمار. ابزار تشخیص پزشکی دارای نشان CE نیست.",
+        brandSub: "سامانه هوش مصنوعی توضیح‌پذیر برای غربالگری خشونت خانگی و سلامت روان در مراقبت‌های اولیه ایران — با معماری آماده توسعه در اروپا",
+        author: "طراحی و پژوهش: <strong>دکتر شکیبا ماهوش، پزشک عمومی</strong> &bull; دانشگاه علوم پزشکی اصفهان",
+        tabs: ["۱. ارزیابی ریسک بالینی و هوش مصنوعی", "۲. اپیدمیولوژی، اعتبارسنجی و عدالت مدل", "۳. کاربرد در ایران و مقررات توسعه در اروپا"],
+        t1InputTitle: "شاخص‌های غربالگری مراقبت‌های اولیه",
+        t1InputSub: "مناسب برای مراکز جامع سلامت ایران (و قابل انطباق با اروپا). شاخص‌ها را انتخاب کنید یا یک سناریوی نمونه را امتحان نمایید.",
+        vignettes: [["low","نمونه الف: ریسک پایین"],["mod","نمونه ب: خشونت روانی و اقتصادی"],["high","نمونه ج: خشونت چندگانه + حمایت پایین"],["reset","بازنشانی"]],
+        t1IpvH: "غربالگری خشونت خانگی (ابزار HARK + خشونت اقتصادی)",
+        t1SocH: "عوامل روانی-اجتماعی و جمعیت‌شناختی",
+        t1ResTitle: "ارزیابی ریسک با هوش مصنوعی توضیح‌پذیر (XAI)",
+        t1ResSub: "احتمال مدل‌شده همبودی اختلال افسردگی، اضطراب یا تروما (معادل PHQ-9 ≥ 10 یا GAD-7 ≥ 10).",
+        t1XaiH: "سهم هر عامل در ریسک این فرد (نمودار SHAP)",
+        t1XaiSub: "نوارهای قرمز ریسک را بالاتر از میانگین جامعه (۲۵.۷٪) می‌برند و نوارهای سبز/آبی نقش محافظتی دارند.",
+        t1LivesTitle: "راهنمای بالینی تروما-محور سازمان جهانی بهداشت (WHO LIVES)",
+        t1LivesSub: "مسیر ارجاع را بین نظام شبکه بهداشت ایران و مسیر توسعه اروپا/بریتانیا تغییر دهید:",
+        ctxIran: "مسیر مراقبت اولیه ایران و اورژانس اجتماعی ۱۲۳",
+        ctxEu: "مسیر توسعه در اتحادیه اروپا و بریتانیا",
+        t2SibTitle: "پایه پژوهشی واقعی: مطالعه سامانه سیب (SIB) اصفهان (۱٬۳۲۰ زن میانسال)",
+        t2SibSub: "برگرفته از مقاله پژوهشی اصیل دکتر شکیبا ماهوش روی زنان ۳۰ تا ۵۹ سال در سامانه یکپارچه بهداشت (سیب) اصفهان؛ بررسی شیوع خشونت خانگی و ۶ شاخص پریشانی روانی (اضطراب، بی‌قراری، تحریک‌پذیری، غمگینی، احساس بی‌ارزشی، اختلال در فعالیت روزمره).",
+        sibCallout: "<strong>یافته کلیدی پژوهش اصفهان:</strong> ۶۵.۸٪ زنان میانسال (۸۶۸ نفر) تجربه خشونت خانگی و ۱۱.۴٪ خشونت شدید گزارش کردند؛ با بیشترین خطر در سنین ۴۱ تا ۴۵ سال (OR = 5.03) و ارتباط بسیار قوی با اضطراب (OR = 25.29)، غمگینی (OR = 9.52) و بی‌قراری (OR = 6.93). مدل تعاملی زیر بر روی داده‌های شبیه‌سازی‌شده (۲۵۰۰ نفر) اجرا می‌شود تا بدون افشای داده‌های واقعی بیماران، معماری هوش مصنوعی توضیح‌پذیر را نمایش دهد.",
+        t2AorTitle: "مدل نمونه تعاملی: نسبت شانس تعدیل‌شده چندمتغیره (داده‌های شبیه‌سازی‌شده، ۲۵۰۰ نفر)",
+        t2AorSub: "رگرسیون لجستیک چندمتغیره دقیق (IRLS) روی کوهورت اپیدمیولوژیک شبیه‌سازی‌شده (۲۵۰۰ نفر).",
+        aorHead: ["عامل خطر / محافظتی","شیوع","aOR","فاصله اطمینان ۹۵٪","مقدار p"],
+        t2RocTitle: "منحنی ROC اعتبارسنجی متقاطع ۵-لایه",
+        t2RocSub: "قدرت تفکیک مدل در ۵ لایه متقاطع (AUC = 0.776؛ امتیاز Brier = 0.143).",
+        t2CalTitle: "نمودار کالیبراسیون (احتمال پیش‌بینی‌شده در برابر مشاهده‌شده)",
+        t2CalSub: "انطباق میانگین احتمال پیش‌بینی‌شده با نرخ واقعی اختلال روان در هشت دهک ریسک.",
+        t2FairTitle: "هوش مصنوعی مسئولانه: ممیزی عدالت زیرگروه‌ها (آستانه ۰.۳۵)",
+        t2FairSub: "بررسی عملکرد و حساسیت مدل در زیرگروه‌های سنی، شهری/روستایی و سطح تحصیلات.",
+        fairHead: ["زیرگروه","تعداد","نرخ پیامد","ROC-AUC","حساسیت (۰.۳۵)","ویژگی (۰.۳۵)"],
+        fairCallout: "<strong>یافته کلیدی عدالت الگوریتمی:</strong> با وجود ثبات AUC در همه زیرگروه‌ها (۰.۷۴۵ تا ۰.۷۹۴)، حساسیت مدل در آستانه ثابت ۰.۳۵ برای زنان دارای تحصیلات دانشگاهی کمتر است (۳۸.۶٪ در برابر ۶۱.۶٪) زیرا تحصیلات عامل محافظتی است. بنابراین مطابق اصل نظارت انسانی (ماده ۱۴ قانون هوش مصنوعی اروپا)، هر پاسخ مثبت در غربالگری HARK باید مستقیماً به گفت‌وگوی بالینی و ارزیابی PHQ-9/GAD-7 منجر شود.",
+        t3IranTitle: "چرا تمرکز اولیه بر ایران؟ کاربرد بالینی بومی و امنیت آفلاین",
+        t3IranSub: "برگرفته از تجربه بالینی طرح پزشکی عمومی در استان اصفهان و پژوهش اپیدمیولوژیک خشونت خانگی و سلامت روان.",
+        t3IranList: [
+          ["اجرای ۱۰۰٪ آفلاین برای مراکز بهداشت و خانه‌های بهداشت:", "پس از باز شدن در مرورگر نیازی به اینترنت یا سرور ندارد و هیچ داده هویتی ذخیره نمی‌شود؛ ایمن برای حفظ محرمانگی مراجعان."],
+          ["دوزبانه (فارسی و انگلیسی با پشتیبانی کامل راست‌به‌چپ):", "قابل استفاده برای پزشکان عمومی و کارشناسان سلامت روان در ایران و هم‌زمان قابل ارزیابی برای اساتید اپیدمیولوژی اروپا."],
+          ["هم‌راستا با شبکه ارجاع بومی ایران:", "ترکیب پروتکل WHO LIVES با ارجاع به کارشناس سلامت روان مرکز جامع سلامت و خدمات اورژانس اجتماعی ۱۲۳ بهزیستی."]
+        ],
+        t3RegTitle: "معماری آماده توسعه در اروپا (EU AI Act، EU MDR و GDPR)",
+        t3RegSub: "طراحی‌شده از روز اول با رعایت مرزهای قانونی اتحادیه اروپا برای اعتبارسنجی پژوهشی در مقطع کارشناسی ارشد و دکتری.",
+        regHead: ["چارچوب قانونی اروپا","وضعیت فعلی نمونه پژوهشی","الزامات پیش از کاربرد بالینی در اروپا"],
+        regRows: [
+          ["مقررات تجهیزات پزشکی اروپا (EU MDR 2017/745)","صریحاً به عنوان نمونه پژوهشی و آموزشی تعریف شده و نرم‌افزار تشخیصی (SaMD) دارای نشان CE نیست.","ارزیابی بالینی آینده‌نگر، سیستم کیفیت ISO 13485 و دریافت تاییدیه انطباق کلاس IIa به بالا."],
+          ["قانون هوش مصنوعی اروپا (EU AI Act 2024/1689)","رعایت شفافیت ماده ۵۰، توضیح‌پذیری کامل و نظارت اجباری پزشک (Human-in-the-loop) بدون تصمیم‌گیری خودکار.","تدوین پرونده فنی سیستم‌های پرریسک (پیوست III)، مدیریت ریسک و پایش پس از عرضه."],
+          ["مقررات حفاظت از داده اروپا (GDPR)","حریم خصوصی در طراحی (ماده ۲۵): پردازش ۱۰۰٪ محلی روی مرورگر، بدون ذخیره PII یا انتقال فرامرزی داده.","انجام ارزیابی اثر حفاظت داده (DPIA) و اخذ کد اخلاق پیش از اتصال به داده‌های بیمارستانی اروپا."],
+          ["کنوانسیون استانبول و NHS بریتانیا","بهره‌گیری از ابزار غربالگری HARK (معتبرسازی‌شده در NHS) و راهنمای WHO LIVES با قابلیت انطباق سریع.","کالیبراسیون مجدد روی کوهورت‌های اروپایی (آلمان، بلژیک، بریتانیا) و انطباق با مسیرهای حمایتی محلی (مانند IRIS)."]
+        ],
+        t3Callout: "<strong>مزیت کلیدی برای پذیرش در دانشگاه‌های اروپا:</strong> شروع با یک نمونه اخلاقی و آفلاین برای نیاز واقعی مراقبت‌های اولیه در ایران همراه با نقشه راه شفاف برای انطباق با EU MDR، EU AI Act و GDPR نشان‌دهنده بلوغ پژوهشی و درک عمیق مقررات سلامت دیجیتال در اروپا است.",
+        t3RoadTitle: "نقشه راه سه‌مرحله‌ای (از ایران تا اتحادیه اروپا)",
+        t3RoadList: [
+          ["مرحله ۱ (نسخه فعلی — تمرکز بر ایران):", "ابزار دوزبانه آفلاین کالیبره‌شده با ادبیات علمی WHO و ایران، منتشرشده به‌صورت متن‌باز در گیت‌هاب (shakibamahvash/safemind-ipv)."],
+          ["مرحله ۲ (پایان‌نامه کارشناسی ارشد در اروپا):", "اعتبارسنجی خارجی و کالیبراسیون مجدد مدل روی داده‌های دارای کد اخلاق در ایران و کوهورت‌های اروپایی (مانند مونیخ یا گنت)."],
+          ["مرحله ۳ (حاکمیت بالینی اروپا و بریتانیا):", "طراحی مطالعات کاربردپذیری برای پزشکان مطابق استانداردهای نظارت انسانی EU AI Act و اصول محرمانگی NHS."]
+        ],
+        footer: "SafeMind-IPV &bull; دکتر شکیبا ماهوش (github.com/shakibamahvash/safemind-ipv) &bull; نسخه پژوهشی و آموزشی"
+      }
+    };
+
+    let lang = "en";
+    let careContext = "iran";
+    const state = {};
+    ARTIFACTS.model.coefficients.forEach(c => { state[c.key] = 0; });
+
+    function sigmoid(z) { return 1 / (1 + Math.exp(-z)); }
+
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === "fa" ? "rtl" : "ltr";
+      document.getElementById("btn-en").classList.toggle("active", l === "en");
+      document.getElementById("btn-fa").classList.toggle("active", l === "fa");
+      renderAll();
+    }
+
+    function setContext(ctx) {
+      careContext = ctx;
+      document.getElementById("ctx-iran").classList.toggle("active", ctx === "iran");
+      document.getElementById("ctx-eu").classList.toggle("active", ctx === "eu");
+      updatePrediction();
+    }
+
+    function renderAll() {
+      const t = I18N[lang];
+      document.getElementById("disclaimer-bar").innerHTML = t.disclaimer;
+      document.getElementById("brand-sub").innerHTML = t.brandSub;
+      document.getElementById("author-pill").innerHTML = t.author;
+      document.getElementById("tab-lbl-1").textContent = t.tabs[0];
+      document.getElementById("tab-lbl-2").textContent = t.tabs[1];
+      document.getElementById("tab-lbl-3").textContent = t.tabs[2];
+      document.getElementById("t1-input-title").textContent = t.t1InputTitle;
+      document.getElementById("t1-input-sub").textContent = t.t1InputSub;
+      document.getElementById("vignette-bar").innerHTML = t.vignettes.map(([k, lbl]) => `<button class="v-btn" onclick="loadVignette('${k}')">${lbl}</button>`).join("");
+      document.getElementById("t1-ipv-h").textContent = t.t1IpvH;
+      document.getElementById("t1-soc-h").textContent = t.t1SocH;
+      document.getElementById("t1-res-title").textContent = t.t1ResTitle;
+      document.getElementById("t1-res-sub").innerHTML = t.t1ResSub;
+      document.getElementById("t1-xai-h").textContent = t.t1XaiH;
+      document.getElementById("t1-xai-sub").textContent = t.t1XaiSub;
+      document.getElementById("t1-lives-title").textContent = t.t1LivesTitle;
+      document.getElementById("t1-lives-sub").textContent = t.t1LivesSub;
+      document.getElementById("ctx-iran").textContent = t.ctxIran;
+      document.getElementById("ctx-eu").textContent = t.ctxEu;
+      document.getElementById("t2-sib-title").textContent = t.t2SibTitle;
+      document.getElementById("t2-sib-sub").textContent = t.t2SibSub;
+      document.getElementById("sib-callout").innerHTML = t.sibCallout;
+      document.getElementById("t2-aor-title").textContent = t.t2AorTitle;
+      document.getElementById("t2-aor-sub").textContent = t.t2AorSub;
+      document.getElementById("aor-head").innerHTML = t.aorHead.map(h => `<th>${h}</th>`).join("");
+      document.getElementById("t2-roc-title").textContent = t.t2RocTitle;
+      document.getElementById("t2-roc-sub").textContent = t.t2RocSub;
+      document.getElementById("t2-cal-title").textContent = t.t2CalTitle;
+      document.getElementById("t2-cal-sub").textContent = t.t2CalSub;
+      document.getElementById("t2-fair-title").textContent = t.t2FairTitle;
+      document.getElementById("t2-fair-sub").textContent = t.t2FairSub;
+      document.getElementById("fair-head").innerHTML = t.fairHead.map(h => `<th>${h}</th>`).join("");
+      document.getElementById("fairness-callout").innerHTML = t.fairCallout;
+      document.getElementById("t3-iran-title").textContent = t.t3IranTitle;
+      document.getElementById("t3-iran-sub").textContent = t.t3IranSub;
+      document.getElementById("t3-iran-list").innerHTML = t.t3IranList.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join("");
+      document.getElementById("t3-reg-title").textContent = t.t3RegTitle;
+      document.getElementById("t3-reg-sub").textContent = t.t3RegSub;
+      document.getElementById("reg-head").innerHTML = t.regHead.map(h => `<th>${h}</th>`).join("");
+      document.getElementById("reg-body").innerHTML = t.regRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+      document.getElementById("t3-callout").innerHTML = t.t3Callout;
+      document.getElementById("t3-road-title").textContent = t.t3RoadTitle;
+      document.getElementById("t3-road-list").innerHTML = t.t3RoadList.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join("");
+      document.getElementById("footer-txt").innerHTML = t.footer;
+
+      buildInputs();
+      buildEpidemiologyTab();
+      updatePrediction();
+    }
+
+    function buildInputs() {
+      const ipvDiv = document.getElementById("ipv-inputs");
+      const socDiv = document.getElementById("social-inputs");
+      ipvDiv.innerHTML = "";
+      socDiv.innerHTML = "";
+      ARTIFACTS.model.coefficients.forEach(c => {
+        const label = document.createElement("label");
+        label.className = "toggle-item" + (c.protective ? " protective" : "") + (state[c.key] ? " checked" : "");
+        const txt = lang === "fa" ? c.fa : c.en;
+        const hint = lang === "fa" ? c.hint_fa : c.hint_en;
+        label.innerHTML = `
+          <input type="checkbox" ${state[c.key] ? "checked" : ""} />
+          <span>
+            <span class="toggle-label">${txt}</span>
+            <span class="toggle-hint">${hint} (aOR ${c.aor})</span>
+          </span>
+        `;
+        const chk = label.querySelector("input");
+        chk.addEventListener("change", () => {
+          state[c.key] = chk.checked ? 1 : 0;
+          label.classList.toggle("checked", chk.checked);
+          updatePrediction();
+        });
+        (c.group === "ipv" ? ipvDiv : socDiv).appendChild(label);
+      });
+    }
+
+    function loadVignette(type) {
+      const presets = {
+        low: { higher_education: 1 },
+        mod: { hark_humiliation: 1, economic_control: 1, unemployed_dependent: 1, higher_education: 1 },
+        high: { hark_humiliation: 1, hark_afraid: 1, hark_physical: 1, economic_control: 1, low_social_support: 1, childhood_violence: 1 },
+        reset: {}
+      };
+      const target = presets[type] || {};
+      ARTIFACTS.model.coefficients.forEach(c => { state[c.key] = target[c.key] ? 1 : 0; });
+      buildInputs();
+      updatePrediction();
+    }
+
+    function updatePrediction() {
+      let eta = ARTIFACTS.model.intercept;
+      const contribs = [];
+      let anyIpv = false, urgentSafety = false;
+
+      ARTIFACTS.model.coefficients.forEach(c => {
+        const x = state[c.key];
+        eta += c.beta * x;
+        if (c.group === "ipv" && x === 1) anyIpv = true;
+        if ((c.key === "hark_afraid" || c.key === "hark_physical" || c.key === "hark_sexual") && x === 1) urgentSafety = true;
+        contribs.push({ label: c.en.split(" (")[0], shap: c.beta * (x - c.prevalence) });
+      });
+
+      const prob = sigmoid(eta);
+      const pct = Math.round(prob * 1000) / 10;
+      const box = document.getElementById("risk-box");
+      const badge = document.getElementById("risk-badge");
+      const summary = document.getElementById("risk-summary");
+      document.getElementById("risk-pct").textContent = pct.toFixed(1) + "%";
+      document.getElementById("meter-fill").style.width = Math.min(100, Math.max(3, pct)) + "%";
+
+      const isHigh = urgentSafety || prob >= 0.50;
+      const isMod = !isHigh && (prob >= 0.25 || anyIpv);
+      box.className = "risk-box " + (isHigh ? "risk-high" : (isMod ? "risk-mod" : "risk-low"));
+
+      if (lang === "fa") {
+        if (isHigh) {
+          badge.textContent = urgentSafety ? "ریسک بالا — اولویت ایمنی فوری" : "ریسک بالای اختلال روان";
+          summary.textContent = "احتمال بالای همبودی افسردگی، اضطراب یا تروما. ارزیابی محرمانه ایمنی، غربالگری PHQ-9 و GAD-7، و ارجاع حمایتی فوری توصیه می‌شود.";
+        } else if (isMod) {
+          badge.textContent = "ریسک متوسط — نیازمند ارزیابی فعال";
+          summary.textContent = "وجود شاخص خشونت خانگی یا ریسک متوسط. گفت‌وگوی همدلانه در فضای کاملاً خصوصی و تکمیل پرسشنامه سلامت روان توصیه می‌شود.";
+        } else {
+          badge.textContent = "ریسک پایه پایین";
+          summary.textContent = "احتمال مدل‌شده پایین است. تداوم مراقبت‌های روتین و حفظ ارتباط حمایتی با بیمار توصیه می‌شود.";
+        }
+      } else {
+        if (isHigh) {
+          badge.textContent = urgentSafety ? "High Risk — Safety Priority" : "High Mental Health Risk";
+          summary.textContent = "Elevated probability of comorbid depression/anxiety/PTSD. Conduct private safety assessment, administer PHQ-9 & GAD-7, and offer warm referral.";
+        } else if (isMod) {
+          badge.textContent = "Moderate Risk — Active Screening";
+          summary.textContent = "Moderate risk or IPV indicator present. Apply WHO LIVES empathetic inquiry in private, complete PHQ-9/GAD-7, and schedule structured follow-up.";
+        } else {
+          badge.textContent = "Low Baseline Risk";
+          summary.textContent = "Low modeled probability based on entered factors. Maintain routine preventive care and supportive clinical rapport.";
+        }
+      }
+
+      renderWaterfall(contribs);
+      renderLives(prob, anyIpv, urgentSafety);
+    }
+
+    function renderWaterfall(contribs) {
+      const sorted = [...contribs].sort((a, b) => Math.abs(b.shap) - Math.abs(a.shap)).slice(0, 7);
+      const maxAbs = Math.max(0.8, ...sorted.map(d => Math.abs(d.shap)));
+      const w = 480, rowH = 26, padL = 195, padR = 55, top = 12;
+      const h = top + sorted.length * rowH + 16;
+      const chartW = w - padL - padR, zeroX = padL + chartW / 2;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;">`;
+      svg += `<line x1="${zeroX}" y1="4" x2="${zeroX}" y2="${h-8}" stroke="#94a3b8" stroke-dasharray="3,3" />`;
+      sorted.forEach((d, i) => {
+        const y = top + i * rowH;
+        const barW = (Math.abs(d.shap) / maxAbs) * (chartW / 2 - 4);
+        const x = d.shap >= 0 ? zeroX : zeroX - barW;
+        const color = d.shap >= 0 ? "#dc2626" : "#0f766e";
+        const sign = d.shap >= 0 ? "+" : "";
+        svg += `<text x="${padL - 8}" y="${y + 14}" text-anchor="end" font-size="11.5" fill="#334155">${d.label.slice(0, 29)}</text>`;
+        svg += `<rect x="${x}" y="${y + 4}" width="${Math.max(2, barW)}" height="14" rx="3" fill="${color}" opacity="0.88" />`;
+        svg += `<text x="${d.shap >= 0 ? x + barW + 5 : x - 5}" y="${y + 14}" text-anchor="${d.shap >= 0 ? "start" : "end"}" font-size="11" font-weight="600" fill="${color}">${sign}${d.shap.toFixed(2)}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("waterfall-svg").innerHTML = svg;
+    }
+
+    function renderLives(prob, anyIpv, urgentSafety) {
+      let items = [];
+      if (lang === "fa") {
+        if (!anyIpv && prob < 0.25) {
+          items = [
+            ["مراقبت روتین:", "شاخص حاد خشونت خانگی انتخاب نشده است. ارتباط حمایتی و پایش روتین سلامت روان را ادامه دهید."],
+            ["تقویت عوامل محافظتی:", "شبکه حمایتی بیمار را بررسی و در صورت بروز علائم جسمانی یا خلقی مجدداً ارزیابی کنید."]
+          ];
+        } else if (careContext === "iran") {
+          items = [
+            ["L — گوش دادن (Listen):", "گفت‌وگو در اتاق کاملاً خصوصی بدون حضور همسر؛ شنیدن همدلانه و بدون قضاوت."],
+            ["I — پرسشگری (Inquire):", "ارزیابی ایمنی فوری فرد و فرزندان و اجرای غربالگری افسردگی و اضطراب (PHQ-9 / GAD-7)."],
+            ["V — معتبرسازی (Validate):", "اطمینان‌بخشی که خشونت هرگز تقصیر فرد نیست و علائم روانی واکنش قابل‌درمان به تروما هستند."],
+            ["E — ارتقای ایمنی (Enhance Safety):", urgentSafety ? "تنظیم برنامه ایمنی فوری، نگهداری محرمانه مستندات و معرفی خط اورژانس اجتماعی ۱۲۳ (بهزیستی)." : "برنامه‌ریزی برای پیگیری امن و محرمانه در مرکز جامع سلامت."],
+            ["S — حمایت و ارجاع در ایران (Support):", "ارجاع به کارشناس سلامت روان مرکز جامع سلامت (سیب / وزارت بهداشت)، اورژانس اجتماعی ۱۲۳ و خدمات روانپزشکی."]
+          ];
+        } else {
+          items = [
+            ["L/I/V — پروتکل WHO LIVES:", "شنیدن محرمانه، ارزیابی ایمنی فوری، غربالگری PHQ-9/GAD-7 و معتبرسازی تجربه بیمار."],
+            ["E/S — مسیر توسعه اروپا و بریتانیا:", "انطباق با کنوانسیون استانبول، ارجاع به خدمات تخصصی (مانند برنامه IRIS در NHS بریتانیا یا مراکز حمایت زنان در آلمان/بلژیک) تحت چارچوب محرمانگی GDPR."]
+          ];
+        }
+      } else {
+        if (!anyIpv && prob < 0.25) {
+          items = [
+            ["Routine Care:", "No acute IPV indicators selected. Maintain supportive clinical rapport and routine preventive mental health check-ins."],
+            ["Protective Follow-Up:", "Reinforce social support networks and reassess if unexplained somatic or mood symptoms emerge."]
+          ];
+        } else if (careContext === "iran") {
+          items = [
+            ["L — Listen:", "Ensure strict privacy (partner not present in clinic room); listen empathetically without judgment."],
+            ["I — Inquire:", "Assess immediate physical safety (including children) and screen with Persian-validated PHQ-9 & GAD-7."],
+            ["V — Validate:", "Affirm that abuse is never the survivor's fault and that depression/anxiety are treatable trauma responses."],
+            ["E — Enhance Safety:", urgentSafety ? "Create an immediate safety plan, document confidentially, and share Iran Social Emergency 123 (Orzhans-e Ejtemaei)." : "Plan safe, discreet follow-up visits at the local Primary Health Center (PHC)."],
+            ["S — Support (Iran MOHME Pathway):", "Warm referral to the PHC Mental Health Psychologist (Karshenas-e Salamat-e Ravan), Social Emergency 123, and specialist psychiatry when indicated."]
+          ];
+        } else {
+          items = [
+            ["L / I / V — WHO LIVES Core:", "Private empathetic listening, immediate safety check, PHQ-9/GAD-7 screening, and non-judgmental validation."],
+            ["E — Enhance Safety (EU / UK):", urgentSafety ? "Follow local statutory safeguarding duties and structured domestic abuse safety planning." : "Coordinate confidential GP follow-up aligned with GDPR confidentiality."],
+            ["S — Support (EU / UK Expansion):", "Warm referral to specialist advocacy pathways (e.g., UK NHS IRIS primary care programme, Germany Hilfetelefon 116 016, or Belgium 1712) once externally validated."]
+          ];
+        }
+      }
+      document.getElementById("lives-list").innerHTML = items.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join("");
+    }
+
+    function buildEpidemiologyTab() {
+      const sibKpis = lang === "fa" ? [
+        { val: "۱٬۳۲۰", lbl: "زنان ۳۰ تا ۵۹ سال (سامانه سیب اصفهان)" },
+        { val: "65.8%", lbl: "شیوع خشونت خانگی (۸۶۸ نفر)" },
+        { val: "11.4%", lbl: "خشونت شدید (۱۵۱ نفر) | اوج ۴۱–۴۵ سال (OR 5.03)" },
+        { val: "OR 25.29", lbl: "ارتباط با اضطراب (95% CI: 5.04–126.77)" },
+        { val: "OR 9.52 / 6.93", lbl: "ارتباط با غمگینی و بی‌قراری" }
+      ] : [
+        { val: "1,320", lbl: "Women Aged 30–59 (Isfahan SIB)" },
+        { val: "65.8%", lbl: "Reported IPV (n = 868)" },
+        { val: "11.4%", lbl: "Severe IPV (n = 151) | Peak Age 41–45 (OR 5.03)" },
+        { val: "OR 25.29", lbl: "Anxiety Association (95% CI: 5.04–126.77)" },
+        { val: "OR 9.52 / 6.93", lbl: "Sadness & Restlessness ORs" }
+      ];
+      document.getElementById("sib-kpi-row").innerHTML = sibKpis.map(k => `<div class="kpi"><div class="k-val">${k.val}</div><div class="k-lbl">${k.lbl}</div></div>`).join("");
+
+      const p = ARTIFACTS.prevalence, m = ARTIFACTS.model;
+      const kpis = lang === "fa" ? [
+        { val: "۲٬۵۰۰", lbl: "حجم نمونه شبیه‌سازی‌شده (N)" },
+        { val: (p.any_ipv * 100).toFixed(1) + "%", lbl: "شیوع هر نوع خشونت خانگی" },
+        { val: (p.mental_illness_given_ipv * 100).toFixed(1) + "% در برابر " + (p.mental_illness_no_ipv * 100).toFixed(1) + "%", lbl: "اختلال روان (با خشونت در برابر بدون خشونت)" },
+        { val: m.cv_5fold_auc.toFixed(3), lbl: "شاخص ROC-AUC (۵-لایه)" },
+        { val: m.brier_score.toFixed(3), lbl: "امتیاز Brier (کالیبراسیون)" }
+      ] : [
+        { val: "2,500", lbl: "Synthetic Cohort Size (N)" },
+        { val: (p.any_ipv * 100).toFixed(1) + "%", lbl: "Any IPV Prevalence" },
+        { val: (p.mental_illness_given_ipv * 100).toFixed(1) + "% vs " + (p.mental_illness_no_ipv * 100).toFixed(1) + "%", lbl: "Mental Illness (IPV vs. No IPV)" },
+        { val: m.cv_5fold_auc.toFixed(3), lbl: "5-Fold CV ROC-AUC" },
+        { val: m.brier_score.toFixed(3), lbl: "Brier Score (Calibration)" }
+      ];
+      document.getElementById("kpi-row").innerHTML = kpis.map(k => `<div class="kpi"><div class="k-val">${k.val}</div><div class="k-lbl">${k.lbl}</div></div>`).join("");
+
+      document.querySelector("#aor-table tbody").innerHTML = m.coefficients.map(c => `
+        <tr>
+          <td><strong>${lang === "fa" ? c.fa : c.en}</strong></td>
+          <td>${(c.prevalence * 100).toFixed(1)}%</td>
+          <td><strong>${c.aor.toFixed(2)}</strong></td>
+          <td>${c.ci_low.toFixed(2)} – ${c.ci_high.toFixed(2)}</td>
+          <td>${c.p_value < 0.001 ? "&lt;0.001" : c.p_value.toFixed(4)}</td>
+        </tr>
+      `).join("");
+
+      const fw = 760, rowH = 26, padL = 290, padR = 70, top = 22;
+      const fh = top + m.coefficients.length * rowH + 26;
+      const minLog = Math.log(0.4), maxLog = Math.log(6.2);
+      const xScale = v => padL + ((Math.log(v) - minLog) / (maxLog - minLog)) * (fw - padL - padR);
+      let fsvg = `<svg viewBox="0 0 ${fw} ${fh}" width="100%" style="max-width:${fw}px;">`;
+      [0.5, 1.0, 2.0, 4.0].forEach(tick => {
+        const tx = xScale(tick);
+        fsvg += `<line x1="${tx}" y1="${top-6}" x2="${tx}" y2="${fh-22}" stroke="${tick===1?'#475569':'#e2e8f0'}" stroke-dasharray="${tick===1?'4,3':''}" />`;
+        fsvg += `<text x="${tx}" y="${fh-6}" text-anchor="middle" font-size="11" fill="#64748b">${tick.toFixed(1)}</text>`;
+      });
+      m.coefficients.forEach((c, i) => {
+        const y = top + i * rowH + 10, col = c.aor >= 1 ? "#b91c1c" : "#0f766e";
+        fsvg += `<text x="${padL-10}" y="${y+4}" text-anchor="end" font-size="11.5" fill="#1e293b">${c.en.slice(0, 42)}</text>`;
+        fsvg += `<line x1="${xScale(c.ci_low)}" y1="${y}" x2="${xScale(c.ci_high)}" y2="${y}" stroke="${col}" stroke-width="2" />`;
+        fsvg += `<circle cx="${xScale(c.aor)}" cy="${y}" r="4.2" fill="${col}" />`;
+        fsvg += `<text x="${fw - padR + 8}" y="${y+4}" font-size="11" font-weight="600" fill="${col}">${c.aor.toFixed(2)}</text>`;
+      });
+      fsvg += `</svg>`;
+      document.getElementById("forest-svg").innerHTML = fsvg;
+
+      const rw = 360, rh = 280, rp = 40;
+      const rx = v => rp + v * (rw - 2 * rp), ry = v => rh - rp - v * (rh - 2 * rp);
+      const pts = m.roc_curve.map(pt => `${rx(pt.fpr).toFixed(1)},${ry(pt.tpr).toFixed(1)}`).join(" ");
+      document.getElementById("roc-svg").innerHTML = `<svg viewBox="0 0 ${rw} ${rh}" width="100%" style="max-width:${rw}px;"><rect x="${rp}" y="${rp}" width="${rw-2*rp}" height="${rh-2*rp}" fill="#f8fafc" stroke="#cbd5e1"/><line x1="${rx(0)}" y1="${ry(0)}" x2="${rx(1)}" y2="${ry(1)}" stroke="#94a3b8" stroke-dasharray="4,4"/><polyline points="${pts}" fill="none" stroke="#0f766e" stroke-width="2.5"/><text x="${rw/2}" y="${rh-8}" text-anchor="middle" font-size="11.5" fill="#475569">False Positive Rate</text><text x="14" y="${rh/2}" text-anchor="middle" font-size="11.5" fill="#475569" transform="rotate(-90 14 ${rh/2})">True Positive Rate</text><text x="${rw-rp-8}" y="${rh-rp-14}" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">AUC = ${m.cv_5fold_auc.toFixed(3)}</text></svg>`;
+
+      const cpts = m.calibration.map(b => `${rx(b.mean_predicted).toFixed(1)},${ry(b.observed_rate).toFixed(1)}`).join(" ");
+      let csvg = `<svg viewBox="0 0 ${rw} ${rh}" width="100%" style="max-width:${rw}px;"><rect x="${rp}" y="${rp}" width="${rw-2*rp}" height="${rh-2*rp}" fill="#f8fafc" stroke="#cbd5e1"/><line x1="${rx(0)}" y1="${ry(0)}" x2="${rx(1)}" y2="${ry(1)}" stroke="#94a3b8" stroke-dasharray="4,4"/><polyline points="${cpts}" fill="none" stroke="#1d4ed8" stroke-width="2"/>`;
+      m.calibration.forEach(b => { csvg += `<circle cx="${rx(b.mean_predicted)}" cy="${ry(b.observed_rate)}" r="4.2" fill="#1d4ed8"/>`; });
+      csvg += `<text x="${rw/2}" y="${rh-8}" text-anchor="middle" font-size="11.5" fill="#475569">Mean Predicted Probability</text><text x="14" y="${rh/2}" text-anchor="middle" font-size="11.5" fill="#475569" transform="rotate(-90 14 ${rh/2})">Observed Rate</text></svg>`;
+      document.getElementById("cal-svg").innerHTML = csvg;
+
+      document.querySelector("#fairness-table tbody").innerHTML = m.fairness_audit.map(f => `
+        <tr>
+          <td><strong>${lang === "fa" ? f.subgroup_fa : f.subgroup}</strong></td>
+          <td>${f.n}</td>
+          <td>${(f.outcome_rate * 100).toFixed(1)}%</td>
+          <td>${f.auc.toFixed(3)}</td>
+          <td>${(f.sensitivity_at_35 * 100).toFixed(1)}%</td>
+          <td>${(f.specificity_at_35 * 100).toFixed(1)}%</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    loadVignette("mod");
+    renderAll();
+  </script>
+</body>
+</html>
