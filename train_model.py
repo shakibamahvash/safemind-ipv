@@ -268,13 +268,17 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
         midlife_stress = 0.35 if age_grp in ("36-40", "41-45") else (0.15 if age_grp == "46-50" else 0.0)
         anxiousness = 1 if sigmoid(-0.08 + 1.45 * z_psych + midlife_stress) > rng.random() else 0
         restlessness = 1 if sigmoid(-0.02 + 1.35 * z_psych + 0.55 * anxiousness) > rng.random() else 0
+        frustration = 1 if sigmoid(-0.15 + 1.25 * z_psych + 0.40 * restlessness) > rng.random() else 0
+        irritability = 1 if sigmoid(-0.12 + 1.20 * z_psych + 0.40 * restlessness) > rng.random() else 0
         sadness = 1 if sigmoid(-0.04 + 1.30 * z_psych + 0.45 * anxiousness) > rng.random() else 0
         worthlessness = 1 if sigmoid(-0.95 + 1.35 * z_psych + 0.50 * sadness) > rng.random() else 0
+        difficulty_daily_activities = 1 if sigmoid(-1.10 + 1.25 * z_psych + 0.45 * worthlessness) > rng.random() else 0
 
-        # Mental illness score >= 10 (~10.6%) & physician diagnosis conditional on distress
+        # Mental illness score >= 10 (~10.6% across all 7 mental health items) & physician diagnosis conditional on distress
+        sib_symptom_count = anxiousness + restlessness + frustration + irritability + sadness + worthlessness + difficulty_daily_activities
         sib_distress_10 = 1 if (
-            anxiousness + restlessness + sadness + worthlessness >= 3
-            and sigmoid(-2.35 + 1.15 * z_psych + 0.55 * worthlessness) > rng.random()
+            sib_symptom_count >= 5
+            and sigmoid(-2.55 + 1.15 * z_psych + 0.55 * worthlessness) > rng.random()
         ) else 0
         diag_depression = 1 if (sib_distress_10 and rng.random() < 0.736) or (not sib_distress_10 and rng.random() < 0.025) else 0
         diag_gad = 1 if (sib_distress_10 and not diag_depression and rng.random() < 0.43) or (anxiousness and rng.random() < 0.02) else 0
@@ -312,8 +316,11 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
             "married": married,
             "anxiousness": anxiousness,
             "restlessness": restlessness,
+            "frustration": frustration,
+            "irritability": irritability,
             "sadness": sadness,
             "worthlessness": worthlessness,
+            "difficulty_daily_activities": difficulty_daily_activities,
             "sib_distress_10": sib_distress_10,
             "diag_depression": diag_depression,
             "diag_gad": diag_gad,
@@ -335,12 +342,12 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
         ("age_46_50", "age", "Age 46–50 Years (vs. 56–59)", "سنین ۴۶ تا ۵۰ سال (در برابر ۵۶–۵۹)", "Age 46–50", "سنین ۴۶ تا ۵۰ سال"),
         ("age_51_55", "age", "Age 51–55 Years (vs. 56–59)", "سنین ۵۱ تا ۵۵ سال (در برابر ۵۶–۵۹)", "Age 51–55", "سنین ۵۱ تا ۵۵ سال"),
         ("married", "demo", "Currently Married", "متأهل", "Married status", "وضعیت تأهل"),
-        ("anxiousness", "sib_symptom", "Past-Month Anxiousness (SIB Q1)", "اضطراب در ۳۰ روز گذشته (پرسش ۱ سیب)", "Often/Always anxious", "اضطراب مداوم"),
-        ("restlessness", "sib_symptom", "Past-Month Restlessness (SIB Q2)", "بی‌قراری در ۳۰ روز گذشته (پرسش ۲ سیب)", "Often/Always restless", "بی‌قراری مداوم"),
-        ("sadness", "sib_symptom", "Past-Month Sadness / Depressed Mood (SIB Q4)", "غمگینی در ۳۰ روز گذشته (پرسش ۴ سیب)", "Often/Always sad", "غمگینی مداوم"),
-        ("sib_distress_10", "sib_score", "SIB Distress Score ≥ 10 (Mental Illness Group)", "نمره پریشانی روانی سیب ≥ ۱۰", "6-item Likert sum ≥ 10/24", "مجموع ۶ پرسش ≥ ۱۰ از ۲۴"),
-        ("diag_depression", "diagnosis", "Physician Diagnosis: Major Depression", "تشخیص پزشک: افسردگی ماژور", "Confirmed major depressive disorder", "تشخیص اختلال افسردگی"),
-        ("diag_gad", "diagnosis", "Physician Diagnosis: GAD / Obsessive Disorder", "تشخیص پزشک: اضطراب فراگیر / وسواس", "Confirmed GAD or obsessive disorder", "تشخیص اضطراب فراگیر یا وسواس"),
+        ("anxiousness", "sib_symptom", "Anxiety (past 30 days, SIB Q1)", "اضطراب در ۳۰ روز گذشته (پرسش ۱ سیب)", "Often/Always anxious", "اضطراب مداوم"),
+        ("restlessness", "sib_symptom", "Restlessness (past 30 days, SIB Q2)", "احساس بی‌قراری در ۳۰ روز گذشته (پرسش ۲ سیب)", "Often/Always restless", "احساس بی‌قراری مداوم"),
+        ("sadness", "sib_symptom", "Sadness (past 30 days, SIB Q5)", "احساس غمگینی در ۳۰ روز گذشته (پرسش ۵ سیب)", "Often/Always sad", "احساس غمگینی مداوم"),
+        ("sib_distress_10", "sib_score", "Mental Illness Group (7-Item SIB Score ≥ 10)", "گروه اختلال روان (نمره ۷ پرسش سیب ≥ ۱۰)", "7-item Likert sum ≥ 10/28", "مجموع ۷ پرسش ≥ ۱۰ از ۲۸"),
+        ("diag_depression", "diagnosis", "Physician Diagnosis: Major Depression", "تشخیص پزشک: افسردگی ماژور", "Confirmed major depressive disorder", "تشخیص اختلال افسردگی ماژور"),
+        ("diag_gad", "diagnosis", "Physician Diagnosis: Generalized Anxiety / Obsessive Disorder", "تشخیص پزشک: اختلال اضطراب فراگیر / وسواس", "Confirmed GAD or obsessive disorder", "تشخیص اضطراب فراگیر یا وسواس"),
     ]
 
     X = [[1.0] + [float(r[fkey]) for fkey, *_ in features] for r in rows]
@@ -586,7 +593,7 @@ def main() -> None:
         "mental_illness_pct": 10.6,
         "mental_illness_n": 140,
         "table2_ors": [
-            {"en": "Anxiousness (past 30 days)", "fa": "اضطراب (۳۰ روز گذشته)", "or": 25.286, "ci_low": 5.044, "ci_high": 126.771, "p": "<0.001"},
+            {"en": "Anxiety (past 30 days)", "fa": "اضطراب (۳۰ روز گذشته)", "or": 25.286, "ci_low": 5.044, "ci_high": 126.771, "p": "<0.001"},
             {"en": "Feeling of Sadness", "fa": "احساس غمگینی", "or": 9.517, "ci_low": 1.612, "ci_high": 56.179, "p": "0.013"},
             {"en": "Generalized Anxiety / Obsessive Disorder", "fa": "اختلال اضطراب فراگیر / وسواس", "or": 9.092, "ci_low": 2.285, "ci_high": 36.186, "p": "0.002"},
             {"en": "Feeling of Restlessness", "fa": "احساس بی‌قراری", "or": 6.927, "ci_low": 2.293, "ci_high": 20.922, "p": "0.001"},
@@ -594,7 +601,7 @@ def main() -> None:
             {"en": "Age 41–45 Years (vs. 56–59)", "fa": "سنین ۴۱ تا ۴۵ سال (در برابر ۵۶–۵۹)", "or": 5.033, "ci_low": 2.264, "ci_high": 11.187, "p": "<0.001"},
             {"en": "Age 36–40 Years (vs. 56–59)", "fa": "سنین ۳۶ تا ۴۰ سال (در برابر ۵۶–۵۹)", "or": 3.674, "ci_low": 1.540, "ci_high": 8.765, "p": "0.003"},
             {"en": "Age 46–50 Years (vs. 56–59)", "fa": "سنین ۴۶ تا ۵۰ سال (در برابر ۵۶–۵۹)", "or": 3.118, "ci_low": 1.394, "ci_high": 6.972, "p": "0.006"},
-            {"en": "Major Depression Diagnosis", "fa": "تشخیص افسردگی", "or": 2.843, "ci_low": 1.002, "ci_high": 8.065, "p": "0.049"},
+            {"en": "Major Depression Diagnosis", "fa": "تشخیص افسردگی ماژور", "or": 2.843, "ci_low": 1.002, "ci_high": 8.065, "p": "0.049"},
             {"en": "Age 51–55 Years (vs. 56–59)", "fa": "سنین ۵۱ تا ۵۵ سال (در برابر ۵۶–۵۹)", "or": 2.540, "ci_low": 1.156, "ci_high": 5.581, "p": "0.020"},
         ],
     }
