@@ -27,7 +27,7 @@ Grounded in Dr. Shakiba Mahvash's primary-care cross-sectional study of **1,320 
 ## What's New in SafeMind-IPV v2.0
 
 1. **Dual-Model Architecture (`Model A + Model B`):**
-   - **Model A (Default — Isfahan SIB Case-Finding Model):** Uses the **SIB 7-item past-month mental distress Likert scale (`0–28`, `>=10` threshold: `Anxiety`, `Restlessness`, `Frustration`, `Irritability`, `Sadness`, `Feelings of worthlessness`, `Difficulty performing daily activities`)**, age bracket (`30–59`), physician diagnosis (`Major Depression`, `Generalized Anxiety / Obsessive Disorder`), and optional confidential **4-item SIB IPV scorer (`0–16`)**, fitted via **L2-regularized IRLS logistic regression (`lambda = 1.0`)** to stabilize sparse-cell confidence intervals.
+   - **Model A (Default — Isfahan SIB Case-Finding Model):** Uses the **SIB 6-item past-month mental distress Likert scale (`0–24`, `>=10` threshold: `Anxiety`, `Frustration`, `Irritability`, `Sadness`, `Feelings of worthlessness`, `Difficulty performing daily activities` — no `Restlessness`)**, age bracket (`30–59`), physician diagnosis (`Major Depression`, `Generalized Anxiety / Obsessive Disorder`), and optional confidential **4-item SIB IPV scorer (`0–16`)**, fitted via **L2-regularized IRLS logistic regression (`lambda = 1.0`)** to stabilize sparse-cell confidence intervals.
    - **Model B (EU/UK HARK + Economic Control Expansion):** 10-feature international HARK + psychosocial expansion cohort.
 2. **Working Clinical Safety Tools:**
    - One-click **Quick Exit (`Esc` key or red header button)** that clears in-memory state and redirects via `window.location.replace(...)` so Back navigation does not reopen the screener.

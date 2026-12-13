@@ -95,13 +95,13 @@
     "n_samples": 2500,
     "seed": 20261212,
     "ridge_lambda": 1.0,
-    "severe_ipv_rate": 0.1536,
-    "any_ipv_rate": 0.7656,
-    "distress_10_rate": 0.0996,
-    "intercept": -6.2064,
-    "cv_5fold_auc": 0.8825,
-    "cv_5fold_pr_auc": 0.6,
-    "brier_score": 0.0877,
+    "severe_ipv_rate": 0.1256,
+    "any_ipv_rate": 0.7424,
+    "distress_10_rate": 0.094,
+    "intercept": -6.9592,
+    "cv_5fold_auc": 0.8891,
+    "cv_5fold_pr_auc": 0.5567,
+    "brier_score": 0.0752,
     "coefficients": [
       {
         "key": "age_30_35",
@@ -110,12 +110,12 @@
         "fa": "سنین ۳۰ تا ۳۵ سال (در برابر ۵۶–۵۹)",
         "hint_en": "Age 30–35",
         "hint_fa": "سنین ۳۰ تا ۳۵ سال",
-        "beta": 0.1961,
-        "aor": 1.22,
-        "ci_low": 0.75,
-        "ci_high": 1.98,
-        "p_value": 0.43155,
-        "prevalence": 0.1716
+        "beta": 0.3772,
+        "aor": 1.46,
+        "ci_low": 0.86,
+        "ci_high": 2.48,
+        "p_value": 0.1647,
+        "prevalence": 0.1772
       },
       {
         "key": "age_36_40",
@@ -124,12 +124,12 @@
         "fa": "سنین ۳۶ تا ۴۰ سال (در برابر ۵۶–۵۹)",
         "hint_en": "Age 36–40",
         "hint_fa": "سنین ۳۶ تا ۴۰ سال",
-        "beta": 1.0505,
-        "aor": 2.86,
-        "ci_low": 1.86,
-        "ci_high": 4.4,
-        "p_value": 0.0,
-        "prevalence": 0.198
+        "beta": 1.0801,
+        "aor": 2.94,
+        "ci_low": 1.82,
+        "ci_high": 4.77,
+        "p_value": 1e-05,
+        "prevalence": 0.2136
       },
       {
         "key": "age_41_45",
@@ -138,12 +138,12 @@
         "fa": "سنین ۴۱ تا ۴۵ سال — اوج ریسک (در برابر ۵۶–۵۹)",
         "hint_en": "Age 41–45 (Peak)",
         "hint_fa": "سنین ۴۱ تا ۴۵ (اوج)",
-        "beta": 1.46,
-        "aor": 4.31,
-        "ci_low": 2.79,
-        "ci_high": 6.65,
+        "beta": 1.5351,
+        "aor": 4.64,
+        "ci_low": 2.86,
+        "ci_high": 7.52,
         "p_value": 0.0,
-        "prevalence": 0.1688
+        "prevalence": 0.1692
       },
       {
         "key": "age_46_50",
@@ -152,11 +152,11 @@
         "fa": "سنین ۴۶ تا ۵۰ سال (در برابر ۵۶–۵۹)",
         "hint_en": "Age 46–50",
         "hint_fa": "سنین ۴۶ تا ۵۰ سال",
-        "beta": 0.9355,
-        "aor": 2.55,
-        "ci_low": 1.59,
-        "ci_high": 4.09,
-        "p_value": 0.0001,
+        "beta": 0.8429,
+        "aor": 2.32,
+        "ci_low": 1.37,
+        "ci_high": 3.95,
+        "p_value": 0.00185,
         "prevalence": 0.1416
       },
       {
@@ -166,12 +166,12 @@
         "fa": "سنین ۵۱ تا ۵۵ سال (در برابر ۵۶–۵۹)",
         "hint_en": "Age 51–55",
         "hint_fa": "سنین ۵۱ تا ۵۵ سال",
-        "beta": 0.7611,
-        "aor": 2.14,
-        "ci_low": 1.33,
-        "ci_high": 3.45,
-        "p_value": 0.00177,
-        "prevalence": 0.1384
+        "beta": 0.5416,
+        "aor": 1.72,
+        "ci_low": 0.98,
+        "ci_high": 3.01,
+        "p_value": 0.05834,
+        "prevalence": 0.1332
       },
       {
         "key": "married",
@@ -180,12 +180,12 @@
         "fa": "متأهل",
         "hint_en": "Married status",
         "hint_fa": "وضعیت تأهل",
-        "beta": 0.3086,
-        "aor": 1.36,
-        "ci_low": 1.03,
-        "ci_high": 1.81,
-        "p_value": 0.03255,
-        "prevalence": 0.6736
+        "beta": 0.2694,
+        "aor": 1.31,
+        "ci_low": 0.97,
+        "ci_high": 1.77,
+        "p_value": 0.0815,
+        "prevalence": 0.6688
       },
       {
         "key": "anxiousness",
@@ -194,54 +194,68 @@
         "fa": "اضطراب در ۳۰ روز گذشته (پرسش ۱ سیب)",
         "hint_en": "Often/Always anxious",
         "hint_fa": "اضطراب مداوم",
-        "beta": 1.8494,
-        "aor": 6.36,
-        "ci_low": 4.28,
-        "ci_high": 9.43,
+        "beta": 1.7739,
+        "aor": 5.89,
+        "ci_low": 3.68,
+        "ci_high": 9.44,
         "p_value": 0.0,
-        "prevalence": 0.5276
+        "prevalence": 0.5388
       },
       {
-        "key": "restlessness",
+        "key": "frustration",
         "group": "sib_symptom",
-        "en": "Restlessness (past 30 days, SIB Q2)",
-        "fa": "احساس بی‌قراری در ۳۰ روز گذشته (پرسش ۲ سیب)",
-        "hint_en": "Often/Always restless",
-        "hint_fa": "احساس بی‌قراری مداوم",
-        "beta": 1.1656,
-        "aor": 3.21,
-        "ci_low": 2.24,
-        "ci_high": 4.59,
+        "en": "Frustration (past 30 days, SIB Q2)",
+        "fa": "احساس ناامیدی در ۳۰ روز گذشته (پرسش ۲ سیب)",
+        "hint_en": "Often/Always frustrated",
+        "hint_fa": "احساس ناامیدی مداوم",
+        "beta": 0.4859,
+        "aor": 1.63,
+        "ci_low": 1.17,
+        "ci_high": 2.27,
+        "p_value": 0.00426,
+        "prevalence": 0.5132
+      },
+      {
+        "key": "irritability",
+        "group": "sib_symptom",
+        "en": "Irritability (past 30 days, SIB Q3)",
+        "fa": "زودرنجی در ۳۰ روز گذشته (پرسش ۳ سیب)",
+        "hint_en": "Often/Always irritable",
+        "hint_fa": "زودرنجی مداوم",
+        "beta": 1.0438,
+        "aor": 2.84,
+        "ci_low": 1.96,
+        "ci_high": 4.11,
         "p_value": 0.0,
-        "prevalence": 0.5556
+        "prevalence": 0.5392
       },
       {
         "key": "sadness",
         "group": "sib_symptom",
-        "en": "Sadness (past 30 days, SIB Q5)",
-        "fa": "احساس غمگینی در ۳۰ روز گذشته (پرسش ۵ سیب)",
+        "en": "Sadness (past 30 days, SIB Q4)",
+        "fa": "احساس غمگینی در ۳۰ روز گذشته (پرسش ۴ سیب)",
         "hint_en": "Often/Always sad",
         "hint_fa": "احساس غمگینی مداوم",
-        "beta": 1.2494,
-        "aor": 3.49,
-        "ci_low": 2.48,
-        "ci_high": 4.91,
+        "beta": 1.5546,
+        "aor": 4.73,
+        "ci_low": 3.09,
+        "ci_high": 7.25,
         "p_value": 0.0,
-        "prevalence": 0.5468
+        "prevalence": 0.5528
       },
       {
         "key": "sib_distress_10",
         "group": "sib_score",
-        "en": "Mental Illness Group (7-Item SIB Score ≥ 10)",
-        "fa": "گروه اختلال روان (نمره ۷ پرسش سیب ≥ ۱۰)",
-        "hint_en": "7-item Likert sum ≥ 10/28",
-        "hint_fa": "مجموع ۷ پرسش ≥ ۱۰ از ۲۸",
-        "beta": 0.8601,
-        "aor": 2.36,
-        "ci_low": 1.45,
-        "ci_high": 3.84,
-        "p_value": 0.00052,
-        "prevalence": 0.0996
+        "en": "Mental Illness Group (6-Item SIB Score ≥ 10)",
+        "fa": "گروه اختلال روان (نمره ۶ پرسش سیب ≥ ۱۰)",
+        "hint_en": "6-item Likert sum ≥ 10/24",
+        "hint_fa": "مجموع ۶ پرسش ≥ ۱۰ از ۲۴",
+        "beta": 1.2934,
+        "aor": 3.65,
+        "ci_low": 2.21,
+        "ci_high": 6.02,
+        "p_value": 0.0,
+        "prevalence": 0.094
       },
       {
         "key": "diag_depression",
@@ -250,12 +264,12 @@
         "fa": "تشخیص پزشک: افسردگی ماژور",
         "hint_en": "Confirmed major depressive disorder",
         "hint_fa": "تشخیص اختلال افسردگی ماژور",
-        "beta": 1.2074,
-        "aor": 3.34,
-        "ci_low": 2.04,
-        "ci_high": 5.47,
-        "p_value": 0.0,
-        "prevalence": 0.1008
+        "beta": 0.6682,
+        "aor": 1.95,
+        "ci_low": 1.16,
+        "ci_high": 3.28,
+        "p_value": 0.01175,
+        "prevalence": 0.0944
       },
       {
         "key": "diag_gad",
@@ -264,11 +278,11 @@
         "fa": "تشخیص پزشک: اختلال اضطراب فراگیر / وسواس",
         "hint_en": "Confirmed GAD or obsessive disorder",
         "hint_fa": "تشخیص اضطراب فراگیر یا وسواس",
-        "beta": 1.1085,
-        "aor": 3.03,
-        "ci_low": 1.6,
-        "ci_high": 5.73,
-        "p_value": 0.00065,
+        "beta": 1.1227,
+        "aor": 3.07,
+        "ci_low": 1.54,
+        "ci_high": 6.15,
+        "p_value": 0.00151,
         "prevalence": 0.0192
       }
     ],
@@ -278,68 +292,68 @@
         "tpr": 0.0
       },
       {
-        "fpr": 0.0109,
-        "tpr": 0.2057
+        "fpr": 0.0142,
+        "tpr": 0.2452
       },
       {
-        "fpr": 0.0198,
-        "tpr": 0.3151
+        "fpr": 0.0329,
+        "tpr": 0.4427
       },
       {
-        "fpr": 0.0458,
-        "tpr": 0.4583
+        "fpr": 0.0823,
+        "tpr": 0.6369
       },
       {
-        "fpr": 0.0907,
-        "tpr": 0.5964
+        "fpr": 0.1478,
+        "tpr": 0.7293
       },
       {
-        "fpr": 0.1441,
-        "tpr": 0.7214
+        "fpr": 0.2287,
+        "tpr": 0.8057
       },
       {
-        "fpr": 0.2136,
-        "tpr": 0.7891
+        "fpr": 0.2864,
+        "tpr": 0.8694
       },
       {
-        "fpr": 0.2845,
-        "tpr": 0.8724
+        "fpr": 0.3413,
+        "tpr": 0.9045
       },
       {
-        "fpr": 0.3346,
-        "tpr": 0.9062
+        "fpr": 0.3939,
+        "tpr": 0.9522
       },
       {
-        "fpr": 0.3837,
-        "tpr": 0.9297
+        "fpr": 0.4382,
+        "tpr": 0.9713
       },
       {
-        "fpr": 0.4353,
-        "tpr": 0.9583
+        "fpr": 0.4872,
+        "tpr": 0.9745
       },
       {
-        "fpr": 0.4901,
-        "tpr": 0.9714
+        "fpr": 0.5421,
+        "tpr": 0.9841
       },
       {
-        "fpr": 0.544,
-        "tpr": 0.9766
+        "fpr": 0.5942,
+        "tpr": 0.9873
       },
       {
-        "fpr": 0.6167,
-        "tpr": 0.9896
+        "fpr": 0.6537,
+        "tpr": 0.9904
       },
       {
-        "fpr": 0.6739,
-        "tpr": 0.9896
+        "fpr": 0.7109,
+        "tpr": 0.9936
       },
       {
-        "fpr": 0.7576,
-        "tpr": 0.9896
+        "fpr": 0.7726,
+        "tpr": 0.9968
       },
       {
-        "fpr": 0.854,
-        "tpr": 0.9948
+        "fpr": 0.8705,
+        "tpr": 0.9968
       },
       {
         "fpr": 1.0,
@@ -352,183 +366,183 @@
         "precision": 1.0
       },
       {
-        "recall": 0.0026,
+        "recall": 0.0032,
         "precision": 1.0
       },
       {
-        "recall": 0.2161,
-        "precision": 0.7757
+        "recall": 0.2643,
+        "precision": 0.7217
       },
       {
-        "recall": 0.3333,
-        "precision": 0.7356
+        "recall": 0.4618,
+        "precision": 0.6118
       },
       {
-        "recall": 0.487,
-        "precision": 0.6032
+        "recall": 0.6624,
+        "precision": 0.4976
       },
       {
-        "recall": 0.6406,
-        "precision": 0.5125
+        "recall": 0.758,
+        "precision": 0.3934
       },
       {
-        "recall": 0.7526,
-        "precision": 0.4502
+        "recall": 0.8439,
+        "precision": 0.3284
       },
       {
-        "recall": 0.8359,
-        "precision": 0.3803
+        "recall": 0.8885,
+        "precision": 0.2934
       },
       {
-        "recall": 0.901,
-        "precision": 0.3457
+        "recall": 0.9236,
+        "precision": 0.2663
       },
       {
-        "recall": 0.9193,
-        "precision": 0.3169
+        "recall": 0.9682,
+        "precision": 0.2498
       },
       {
-        "recall": 0.9505,
-        "precision": 0.2953
+        "recall": 0.9745,
+        "precision": 0.2325
       },
       {
-        "recall": 0.9661,
-        "precision": 0.2726
+        "recall": 0.9777,
+        "precision": 0.2128
       },
       {
-        "recall": 0.9766,
-        "precision": 0.2513
+        "recall": 0.9841,
+        "precision": 0.1959
       },
       {
-        "recall": 0.9896,
-        "precision": 0.2303
+        "recall": 0.9904,
+        "precision": 0.1821
       },
       {
-        "recall": 0.9896,
-        "precision": 0.213
+        "recall": 0.9936,
+        "precision": 0.1697
       },
       {
-        "recall": 0.9896,
-        "precision": 0.1934
+        "recall": 0.9968,
+        "precision": 0.1572
       },
       {
-        "recall": 0.9948,
-        "precision": 0.1755
+        "recall": 0.9968,
+        "precision": 0.1427
       },
       {
         "recall": 1.0,
-        "precision": 0.1536
+        "precision": 0.1256
       }
     ],
     "calibration": [
       {
         "bin": 1,
         "n": 312,
-        "mean_predicted": 0.004,
-        "observed_rate": 0.0064
+        "mean_predicted": 0.0019,
+        "observed_rate": 0.0032
       },
       {
         "bin": 2,
         "n": 313,
-        "mean_predicted": 0.0089,
-        "observed_rate": 0.0064
+        "mean_predicted": 0.005,
+        "observed_rate": 0.0032
       },
       {
         "bin": 3,
         "n": 312,
-        "mean_predicted": 0.0197,
-        "observed_rate": 0.0064
+        "mean_predicted": 0.012,
+        "observed_rate": 0.0096
       },
       {
         "bin": 4,
         "n": 313,
-        "mean_predicted": 0.04,
-        "observed_rate": 0.0383
+        "mean_predicted": 0.0263,
+        "observed_rate": 0.0128
       },
       {
         "bin": 5,
         "n": 312,
-        "mean_predicted": 0.0878,
-        "observed_rate": 0.0994
+        "mean_predicted": 0.0597,
+        "observed_rate": 0.0897
       },
       {
         "bin": 6,
         "n": 313,
-        "mean_predicted": 0.163,
-        "observed_rate": 0.1565
+        "mean_predicted": 0.1233,
+        "observed_rate": 0.1022
       },
       {
         "bin": 7,
         "n": 312,
-        "mean_predicted": 0.3001,
-        "observed_rate": 0.3141
+        "mean_predicted": 0.2315,
+        "observed_rate": 0.2276
       },
       {
         "bin": 8,
         "n": 313,
-        "mean_predicted": 0.6048,
-        "observed_rate": 0.6006
+        "mean_predicted": 0.542,
+        "observed_rate": 0.5559
       }
     ],
     "decision_curve": [
       {
         "threshold": 0.05,
-        "net_benefit_model": 0.1279,
-        "net_benefit_all": 0.1091,
+        "net_benefit_model": 0.1013,
+        "net_benefit_all": 0.0796,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.1,
-        "net_benefit_model": 0.1081,
-        "net_benefit_all": 0.0596,
+        "net_benefit_model": 0.0811,
+        "net_benefit_all": 0.0284,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.15,
-        "net_benefit_model": 0.0915,
-        "net_benefit_all": 0.0042,
+        "net_benefit_model": 0.0702,
+        "net_benefit_all": -0.0287,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.2,
-        "net_benefit_model": 0.08,
-        "net_benefit_all": -0.058,
+        "net_benefit_model": 0.0603,
+        "net_benefit_all": -0.093,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.25,
-        "net_benefit_model": 0.0708,
-        "net_benefit_all": -0.1285,
+        "net_benefit_model": 0.0555,
+        "net_benefit_all": -0.1659,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.3,
-        "net_benefit_model": 0.0584,
-        "net_benefit_all": -0.2091,
+        "net_benefit_model": 0.0481,
+        "net_benefit_all": -0.2491,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.35,
-        "net_benefit_model": 0.047,
-        "net_benefit_all": -0.3022,
+        "net_benefit_model": 0.0379,
+        "net_benefit_all": -0.3452,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.4,
-        "net_benefit_model": 0.0437,
-        "net_benefit_all": -0.4107,
+        "net_benefit_model": 0.0339,
+        "net_benefit_all": -0.4573,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.45,
-        "net_benefit_model": 0.0366,
-        "net_benefit_all": -0.5389,
+        "net_benefit_model": 0.0303,
+        "net_benefit_all": -0.5898,
         "net_benefit_none": 0.0
       },
       {
         "threshold": 0.5,
-        "net_benefit_model": 0.0356,
-        "net_benefit_all": -0.6928,
+        "net_benefit_model": 0.0268,
+        "net_benefit_all": -0.7488,
         "net_benefit_none": 0.0
       }
     ],
@@ -537,74 +551,74 @@
       {
         "subgroup": "Age 30–39",
         "subgroup_fa": "سنین ۳۰ تا ۳۹",
-        "n": 924,
-        "outcome_rate": 0.1396,
-        "auc": 0.8829,
-        "sensitivity_at_20": 0.7209,
-        "specificity_at_20": 0.834
+        "n": 977,
+        "outcome_rate": 0.1198,
+        "auc": 0.8726,
+        "sensitivity_at_20": 0.6752,
+        "specificity_at_20": 0.8767
       },
       {
         "subgroup": "Age 40–49",
         "subgroup_fa": "سنین ۴۰ تا ۴۹",
-        "n": 776,
-        "outcome_rate": 0.2062,
-        "auc": 0.8716,
-        "sensitivity_at_20": 0.825,
-        "specificity_at_20": 0.7646
+        "n": 777,
+        "outcome_rate": 0.1776,
+        "auc": 0.8797,
+        "sensitivity_at_20": 0.7826,
+        "specificity_at_20": 0.7966
       },
       {
         "subgroup": "Age 50–59",
         "subgroup_fa": "سنین ۵۰ تا ۵۹",
-        "n": 800,
-        "outcome_rate": 0.1187,
-        "auc": 0.8804,
-        "sensitivity_at_20": 0.7263,
-        "specificity_at_20": 0.8596
+        "n": 746,
+        "outcome_rate": 0.0791,
+        "auc": 0.9045,
+        "sensitivity_at_20": 0.6271,
+        "specificity_at_20": 0.917
       },
       {
         "subgroup": "University Degree",
         "subgroup_fa": "تحصیلات دانشگاهی",
-        "n": 637,
-        "outcome_rate": 0.157,
-        "auc": 0.8762,
-        "sensitivity_at_20": 0.76,
-        "specificity_at_20": 0.8007
+        "n": 628,
+        "outcome_rate": 0.1481,
+        "auc": 0.8836,
+        "sensitivity_at_20": 0.6667,
+        "specificity_at_20": 0.8673
       },
       {
         "subgroup": "No University Degree",
         "subgroup_fa": "بدون مدرک دانشگاهی",
-        "n": 1863,
-        "outcome_rate": 0.1524,
-        "auc": 0.8848,
-        "sensitivity_at_20": 0.7676,
-        "specificity_at_20": 0.8296
+        "n": 1872,
+        "outcome_rate": 0.1181,
+        "auc": 0.8926,
+        "sensitivity_at_20": 0.733,
+        "specificity_at_20": 0.8655
       },
       {
         "subgroup": "Employed (Full/Part)",
         "subgroup_fa": "شاغل",
-        "n": 1295,
-        "outcome_rate": 0.1436,
-        "auc": 0.8799,
-        "sensitivity_at_20": 0.7634,
-        "specificity_at_20": 0.8269
+        "n": 1267,
+        "outcome_rate": 0.1255,
+        "auc": 0.8822,
+        "sensitivity_at_20": 0.717,
+        "specificity_at_20": 0.8502
       },
       {
         "subgroup": "Unemployed",
         "subgroup_fa": "خانه‌دار / غیرشاغل",
-        "n": 1205,
-        "outcome_rate": 0.1643,
-        "auc": 0.8863,
-        "sensitivity_at_20": 0.7677,
-        "specificity_at_20": 0.8173
+        "n": 1233,
+        "outcome_rate": 0.1257,
+        "auc": 0.8957,
+        "sensitivity_at_20": 0.7097,
+        "specificity_at_20": 0.8822
       },
       {
         "subgroup": "Married",
         "subgroup_fa": "متأهل",
-        "n": 1684,
-        "outcome_rate": 0.1609,
-        "auc": 0.8821,
-        "sensitivity_at_20": 0.7638,
-        "specificity_at_20": 0.8238
+        "n": 1672,
+        "outcome_rate": 0.131,
+        "auc": 0.8899,
+        "sensitivity_at_20": 0.726,
+        "specificity_at_20": 0.8699
       }
     ]
   },

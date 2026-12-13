@@ -267,25 +267,24 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
         z_psych = rng.gauss(0.0, 1.0)
         midlife_stress = 0.35 if age_grp in ("36-40", "41-45") else (0.15 if age_grp == "46-50" else 0.0)
         anxiousness = 1 if sigmoid(-0.08 + 1.45 * z_psych + midlife_stress) > rng.random() else 0
-        restlessness = 1 if sigmoid(-0.02 + 1.35 * z_psych + 0.55 * anxiousness) > rng.random() else 0
-        frustration = 1 if sigmoid(-0.15 + 1.25 * z_psych + 0.40 * restlessness) > rng.random() else 0
-        irritability = 1 if sigmoid(-0.12 + 1.20 * z_psych + 0.40 * restlessness) > rng.random() else 0
+        frustration = 1 if sigmoid(-0.15 + 1.25 * z_psych + 0.45 * anxiousness) > rng.random() else 0
+        irritability = 1 if sigmoid(-0.05 + 1.35 * z_psych + 0.50 * anxiousness) > rng.random() else 0
         sadness = 1 if sigmoid(-0.04 + 1.30 * z_psych + 0.45 * anxiousness) > rng.random() else 0
         worthlessness = 1 if sigmoid(-0.95 + 1.35 * z_psych + 0.50 * sadness) > rng.random() else 0
         difficulty_daily_activities = 1 if sigmoid(-1.10 + 1.25 * z_psych + 0.45 * worthlessness) > rng.random() else 0
 
-        # Mental illness score >= 10 (~10.6% across all 7 mental health items) & physician diagnosis conditional on distress
-        sib_symptom_count = anxiousness + restlessness + frustration + irritability + sadness + worthlessness + difficulty_daily_activities
+        # Mental illness score >= 10 (~10.6% across all 6 SIB mental health items) & physician diagnosis conditional on distress
+        sib_symptom_count = anxiousness + frustration + irritability + sadness + worthlessness + difficulty_daily_activities
         sib_distress_10 = 1 if (
-            sib_symptom_count >= 5
-            and sigmoid(-2.55 + 1.15 * z_psych + 0.55 * worthlessness) > rng.random()
+            sib_symptom_count >= 4
+            and sigmoid(-2.60 + 1.15 * z_psych + 0.55 * worthlessness) > rng.random()
         ) else 0
         diag_depression = 1 if (sib_distress_10 and rng.random() < 0.736) or (not sib_distress_10 and rng.random() < 0.025) else 0
         diag_gad = 1 if (sib_distress_10 and not diag_depression and rng.random() < 0.43) or (anxiousness and rng.random() < 0.02) else 0
 
-        # Outcome: Severe IPV (SIB IPV score >= 10), ~11.4% prevalence, following Table 2 OR hierarchy
+        # Outcome: Severe IPV (SIB IPV score >= 10), ~11.4% prevalence, matching 6-item SIB structure
         eta_severe = (
-            -6.85
+            -7.42
             + (0.55 if age_grp == "30-35" else 0.0)
             + (1.20 if age_grp == "36-40" else 0.0)
             + (1.65 if age_grp == "41-45" else 0.0)
@@ -293,7 +292,8 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
             + (0.75 if age_grp == "51-55" else 0.0)
             + 0.20 * married
             + 2.05 * anxiousness
-            + 1.35 * restlessness
+            + 0.55 * frustration
+            + 1.05 * irritability
             + 1.45 * sadness
             + 1.25 * sib_distress_10
             + 1.20 * diag_gad
@@ -315,7 +315,6 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
             "employed": employed,
             "married": married,
             "anxiousness": anxiousness,
-            "restlessness": restlessness,
             "frustration": frustration,
             "irritability": irritability,
             "sadness": sadness,
@@ -343,9 +342,10 @@ def build_sib_cohort_and_model(out_csv: str) -> Dict[str, Any]:
         ("age_51_55", "age", "Age 51–55 Years (vs. 56–59)", "سنین ۵۱ تا ۵۵ سال (در برابر ۵۶–۵۹)", "Age 51–55", "سنین ۵۱ تا ۵۵ سال"),
         ("married", "demo", "Currently Married", "متأهل", "Married status", "وضعیت تأهل"),
         ("anxiousness", "sib_symptom", "Anxiety (past 30 days, SIB Q1)", "اضطراب در ۳۰ روز گذشته (پرسش ۱ سیب)", "Often/Always anxious", "اضطراب مداوم"),
-        ("restlessness", "sib_symptom", "Restlessness (past 30 days, SIB Q2)", "احساس بی‌قراری در ۳۰ روز گذشته (پرسش ۲ سیب)", "Often/Always restless", "احساس بی‌قراری مداوم"),
-        ("sadness", "sib_symptom", "Sadness (past 30 days, SIB Q5)", "احساس غمگینی در ۳۰ روز گذشته (پرسش ۵ سیب)", "Often/Always sad", "احساس غمگینی مداوم"),
-        ("sib_distress_10", "sib_score", "Mental Illness Group (7-Item SIB Score ≥ 10)", "گروه اختلال روان (نمره ۷ پرسش سیب ≥ ۱۰)", "7-item Likert sum ≥ 10/28", "مجموع ۷ پرسش ≥ ۱۰ از ۲۸"),
+        ("frustration", "sib_symptom", "Frustration (past 30 days, SIB Q2)", "احساس ناامیدی در ۳۰ روز گذشته (پرسش ۲ سیب)", "Often/Always frustrated", "احساس ناامیدی مداوم"),
+        ("irritability", "sib_symptom", "Irritability (past 30 days, SIB Q3)", "زودرنجی در ۳۰ روز گذشته (پرسش ۳ سیب)", "Often/Always irritable", "زودرنجی مداوم"),
+        ("sadness", "sib_symptom", "Sadness (past 30 days, SIB Q4)", "احساس غمگینی در ۳۰ روز گذشته (پرسش ۴ سیب)", "Often/Always sad", "احساس غمگینی مداوم"),
+        ("sib_distress_10", "sib_score", "Mental Illness Group (6-Item SIB Score ≥ 10)", "گروه اختلال روان (نمره ۶ پرسش سیب ≥ ۱۰)", "6-item Likert sum ≥ 10/24", "مجموع ۶ پرسش ≥ ۱۰ از ۲۴"),
         ("diag_depression", "diagnosis", "Physician Diagnosis: Major Depression", "تشخیص پزشک: افسردگی ماژور", "Confirmed major depressive disorder", "تشخیص اختلال افسردگی ماژور"),
         ("diag_gad", "diagnosis", "Physician Diagnosis: Generalized Anxiety / Obsessive Disorder", "تشخیص پزشک: اختلال اضطراب فراگیر / وسواس", "Confirmed GAD or obsessive disorder", "تشخیص اضطراب فراگیر یا وسواس"),
     ]
