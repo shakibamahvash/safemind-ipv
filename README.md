@@ -47,4 +47,3 @@ python3 train_model.py
 ```
 
 Outputs `model_artifacts.json` and `synthetic_sib_cohort.csv`.
-
