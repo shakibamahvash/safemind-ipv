@@ -1,434 +1,1099 @@
 {
-  "meta": {
-    "project": "SafeMind-IPV",
-    "author": "Dr. Shakiba Mahvash, MD",
+  "version": "2.0.0",
+  "sib_empirical": {
+    "n": 1320,
+    "any_ipv_pct": 65.8,
+    "any_ipv_n": 868,
+    "severe_ipv_pct": 11.4,
+    "severe_ipv_n": 151,
+    "mental_illness_pct": 10.6,
+    "mental_illness_n": 140,
+    "table2_ors": [
+      {
+        "en": "Anxiousness (past 30 days)",
+        "fa": "اضطراب (۳۰ روز گذشته)",
+        "or": 25.286,
+        "ci_low": 5.044,
+        "ci_high": 126.771,
+        "p": "<0.001"
+      },
+      {
+        "en": "Feeling of Sadness",
+        "fa": "احساس غمگینی",
+        "or": 9.517,
+        "ci_low": 1.612,
+        "ci_high": 56.179,
+        "p": "0.013"
+      },
+      {
+        "en": "Generalized Anxiety / Obsessive Disorder",
+        "fa": "اختلال اضطراب فراگیر / وسواس",
+        "or": 9.092,
+        "ci_low": 2.285,
+        "ci_high": 36.186,
+        "p": "0.002"
+      },
+      {
+        "en": "Feeling of Restlessness",
+        "fa": "احساس بی‌قراری",
+        "or": 6.927,
+        "ci_low": 2.293,
+        "ci_high": 20.922,
+        "p": "0.001"
+      },
+      {
+        "en": "Mental Illness Group (Score ≥ 10)",
+        "fa": "گروه اختلال روان (نمره ≥ ۱۰)",
+        "or": 5.267,
+        "ci_low": 1.954,
+        "ci_high": 14.199,
+        "p": "0.001"
+      },
+      {
+        "en": "Age 41–45 Years (vs. 56–59)",
+        "fa": "سنین ۴۱ تا ۴۵ سال (در برابر ۵۶–۵۹)",
+        "or": 5.033,
+        "ci_low": 2.264,
+        "ci_high": 11.187,
+        "p": "<0.001"
+      },
+      {
+        "en": "Age 36–40 Years (vs. 56–59)",
+        "fa": "سنین ۳۶ تا ۴۰ سال (در برابر ۵۶–۵۹)",
+        "or": 3.674,
+        "ci_low": 1.54,
+        "ci_high": 8.765,
+        "p": "0.003"
+      },
+      {
+        "en": "Age 46–50 Years (vs. 56–59)",
+        "fa": "سنین ۴۶ تا ۵۰ سال (در برابر ۵۶–۵۹)",
+        "or": 3.118,
+        "ci_low": 1.394,
+        "ci_high": 6.972,
+        "p": "0.006"
+      },
+      {
+        "en": "Major Depression Diagnosis",
+        "fa": "تشخیص افسردگی",
+        "or": 2.843,
+        "ci_low": 1.002,
+        "ci_high": 8.065,
+        "p": "0.049"
+      },
+      {
+        "en": "Age 51–55 Years (vs. 56–59)",
+        "fa": "سنین ۵۱ تا ۵۵ سال (در برابر ۵۶–۵۹)",
+        "or": 2.54,
+        "ci_low": 1.156,
+        "ci_high": 5.581,
+        "p": "0.020"
+      }
+    ]
+  },
+  "sib_model": {
     "n_samples": 2500,
-    "seed": 20261129,
-    "data_source": "Synthetic epidemiological cohort calibrated to published WHO & IPV-mental health literature (educational & research prototype)"
-  },
-  "prevalence": {
-    "any_ipv": 0.4092,
-    "overall_mental_illness": 0.2568,
-    "mental_illness_given_ipv": 0.4379,
-    "mental_illness_no_ipv": 0.1313,
-    "subtypes": {
-      "hark_humiliation": 0.1732,
-      "hark_afraid": 0.1352,
-      "hark_physical": 0.1168,
-      "hark_sexual": 0.068,
-      "economic_control": 0.1612
-    }
-  },
-  "model": {
-    "type": "Multivariable Logistic Regression (IRLS, L2=1e-4)",
-    "intercept": -2.2007,
+    "seed": 20261212,
+    "ridge_lambda": 1.0,
+    "severe_ipv_rate": 0.1552,
+    "any_ipv_rate": 0.7692,
+    "distress_10_rate": 0.1208,
+    "intercept": -6.1854,
+    "cv_5fold_auc": 0.8849,
+    "cv_5fold_pr_auc": 0.6005,
+    "brier_score": 0.0874,
     "coefficients": [
       {
-        "key": "hark_humiliation",
-        "label": "Psychological Abuse / Humiliation (HARK-H)",
-        "beta": 0.8851,
-        "se": 0.1285,
-        "aor": 2.42,
-        "ci_low": 1.88,
-        "ci_high": 3.12,
-        "p_value": 0.0,
-        "prevalence": 0.1732
+        "key": "age_30_35",
+        "group": "age",
+        "en": "Age 30–35 Years (vs. 56–59)",
+        "fa": "سنین ۳۰ تا ۳۵ سال (در برابر ۵۶–۵۹)",
+        "hint_en": "Age 30–35",
+        "hint_fa": "سنین ۳۰ تا ۳۵ سال",
+        "beta": 0.5204,
+        "aor": 1.68,
+        "ci_low": 1.04,
+        "ci_high": 2.71,
+        "p_value": 0.03275,
+        "prevalence": 0.162
       },
       {
-        "key": "hark_afraid",
-        "label": "Fear of Partner / Coercive Threat (HARK-A)",
-        "beta": 1.0761,
-        "se": 0.1446,
-        "aor": 2.93,
-        "ci_low": 2.21,
-        "ci_high": 3.89,
+        "key": "age_36_40",
+        "group": "age",
+        "en": "Age 36–40 Years (vs. 56–59)",
+        "fa": "سنین ۳۶ تا ۴۰ سال (در برابر ۵۶–۵۹)",
+        "hint_en": "Age 36–40",
+        "hint_fa": "سنین ۳۶ تا ۴۰ سال",
+        "beta": 1.1976,
+        "aor": 3.31,
+        "ci_low": 2.17,
+        "ci_high": 5.06,
         "p_value": 0.0,
-        "prevalence": 0.1352
+        "prevalence": 0.2232
       },
       {
-        "key": "hark_sexual",
-        "label": "Sexual Violence / Coercion (HARK-R)",
-        "beta": 1.2839,
-        "se": 0.2029,
-        "aor": 3.61,
-        "ci_low": 2.43,
-        "ci_high": 5.37,
+        "key": "age_41_45",
+        "group": "age",
+        "en": "Age 41–45 Years — Peak Risk (vs. 56–59)",
+        "fa": "سنین ۴۱ تا ۴۵ سال — اوج ریسک (در برابر ۵۶–۵۹)",
+        "hint_en": "Age 41–45 (Peak)",
+        "hint_fa": "سنین ۴۱ تا ۴۵ (اوج)",
+        "beta": 1.2679,
+        "aor": 3.55,
+        "ci_low": 2.29,
+        "ci_high": 5.51,
         "p_value": 0.0,
-        "prevalence": 0.068
+        "prevalence": 0.1784
       },
       {
-        "key": "hark_physical",
-        "label": "Physical Violence (HARK-K)",
-        "beta": 0.9723,
-        "se": 0.1582,
-        "aor": 2.64,
+        "key": "age_46_50",
+        "group": "age",
+        "en": "Age 46–50 Years (vs. 56–59)",
+        "fa": "سنین ۴۶ تا ۵۰ سال (در برابر ۵۶–۵۹)",
+        "hint_en": "Age 46–50",
+        "hint_fa": "سنین ۴۶ تا ۵۰ سال",
+        "beta": 0.9927,
+        "aor": 2.7,
+        "ci_low": 1.65,
+        "ci_high": 4.42,
+        "p_value": 8e-05,
+        "prevalence": 0.1328
+      },
+      {
+        "key": "age_51_55",
+        "group": "age",
+        "en": "Age 51–55 Years (vs. 56–59)",
+        "fa": "سنین ۵۱ تا ۵۵ سال (در برابر ۵۶–۵۹)",
+        "hint_en": "Age 51–55",
+        "hint_fa": "سنین ۵۱ تا ۵۵ سال",
+        "beta": 0.5189,
+        "aor": 1.68,
+        "ci_low": 1.0,
+        "ci_high": 2.81,
+        "p_value": 0.04839,
+        "prevalence": 0.1272
+      },
+      {
+        "key": "married",
+        "group": "demo",
+        "en": "Currently Married",
+        "fa": "متأهل",
+        "hint_en": "Married status",
+        "hint_fa": "وضعیت تأهل",
+        "beta": 0.3389,
+        "aor": 1.4,
+        "ci_low": 1.05,
+        "ci_high": 1.87,
+        "p_value": 0.02066,
+        "prevalence": 0.6612
+      },
+      {
+        "key": "anxiousness",
+        "group": "sib_symptom",
+        "en": "Past-Month Anxiousness (SIB Q1)",
+        "fa": "اضطراب در ۳۰ روز گذشته (پرسش ۱ سیب)",
+        "hint_en": "Often/Always anxious",
+        "hint_fa": "اضطراب مداوم",
+        "beta": 1.6606,
+        "aor": 5.26,
+        "ci_low": 3.63,
+        "ci_high": 7.63,
+        "p_value": 0.0,
+        "prevalence": 0.5124
+      },
+      {
+        "key": "restlessness",
+        "group": "sib_symptom",
+        "en": "Past-Month Restlessness (SIB Q2)",
+        "fa": "بی‌قراری در ۳۰ روز گذشته (پرسش ۲ سیب)",
+        "hint_en": "Often/Always restless",
+        "hint_fa": "بی‌قراری مداوم",
+        "beta": 1.1754,
+        "aor": 3.24,
+        "ci_low": 2.29,
+        "ci_high": 4.59,
+        "p_value": 0.0,
+        "prevalence": 0.5416
+      },
+      {
+        "key": "sadness",
+        "group": "sib_symptom",
+        "en": "Past-Month Sadness / Depressed Mood (SIB Q4)",
+        "fa": "غمگینی در ۳۰ روز گذشته (پرسش ۴ سیب)",
+        "hint_en": "Often/Always sad",
+        "hint_fa": "غمگینی مداوم",
+        "beta": 1.2932,
+        "aor": 3.64,
+        "ci_low": 2.53,
+        "ci_high": 5.24,
+        "p_value": 0.0,
+        "prevalence": 0.5532
+      },
+      {
+        "key": "sib_distress_10",
+        "group": "sib_score",
+        "en": "SIB Distress Score ≥ 10 (Mental Illness Group)",
+        "fa": "نمره پریشانی روانی سیب ≥ ۱۰",
+        "hint_en": "6-item Likert sum ≥ 10/24",
+        "hint_fa": "مجموع ۶ پرسش ≥ ۱۰ از ۲۴",
+        "beta": 1.1105,
+        "aor": 3.04,
         "ci_low": 1.94,
-        "ci_high": 3.61,
+        "ci_high": 4.76,
         "p_value": 0.0,
-        "prevalence": 0.1168
+        "prevalence": 0.1208
       },
       {
-        "key": "economic_control",
-        "label": "Economic Abuse / Financial Restriction",
-        "beta": 0.7311,
-        "se": 0.1328,
-        "aor": 2.08,
+        "key": "diag_depression",
+        "group": "diagnosis",
+        "en": "Physician Diagnosis: Major Depression",
+        "fa": "تشخیص پزشک: افسردگی ماژور",
+        "hint_en": "Confirmed major depressive disorder",
+        "hint_fa": "تشخیص اختلال افسردگی",
+        "beta": 0.8729,
+        "aor": 2.39,
+        "ci_low": 1.5,
+        "ci_high": 3.82,
+        "p_value": 0.00026,
+        "prevalence": 0.116
+      },
+      {
+        "key": "diag_gad",
+        "group": "diagnosis",
+        "en": "Physician Diagnosis: GAD / Obsessive Disorder",
+        "fa": "تشخیص پزشک: اضطراب فراگیر / وسواس",
+        "hint_en": "Confirmed GAD or obsessive disorder",
+        "hint_fa": "تشخیص اضطراب فراگیر یا وسواس",
+        "beta": 1.0985,
+        "aor": 3.0,
         "ci_low": 1.6,
-        "ci_high": 2.69,
-        "p_value": 0.0,
-        "prevalence": 0.1612
-      },
-      {
-        "key": "childhood_violence",
-        "label": "Childhood Exposure to Family Violence",
-        "beta": 0.6298,
-        "se": 0.121,
-        "aor": 1.88,
-        "ci_low": 1.48,
-        "ci_high": 2.38,
-        "p_value": 0.0,
-        "prevalence": 0.2204
-      },
-      {
-        "key": "partner_substance",
-        "label": "Partner Substance / Alcohol Misuse",
-        "beta": 0.4963,
-        "se": 0.1398,
-        "aor": 1.64,
-        "ci_low": 1.25,
-        "ci_high": 2.16,
-        "p_value": 0.00039,
-        "prevalence": 0.1496
-      },
-      {
-        "key": "low_social_support",
-        "label": "Low Social / Family Support",
-        "beta": 0.6584,
-        "se": 0.1101,
-        "aor": 1.93,
-        "ci_low": 1.56,
-        "ci_high": 2.4,
-        "p_value": 0.0,
-        "prevalence": 0.3256
-      },
-      {
-        "key": "unemployed_dependent",
-        "label": "Financial Dependence / Unemployment",
-        "beta": 0.1946,
-        "se": 0.1115,
-        "aor": 1.21,
-        "ci_low": 0.98,
-        "ci_high": 1.51,
-        "p_value": 0.08088,
-        "prevalence": 0.4536
-      },
-      {
-        "key": "higher_education",
-        "label": "Higher Education (University Degree \u2014 Protective)",
-        "beta": -0.4807,
-        "se": 0.1153,
-        "aor": 0.62,
-        "ci_low": 0.49,
-        "ci_high": 0.78,
-        "p_value": 3e-05,
-        "prevalence": 0.414
+        "ci_high": 5.61,
+        "p_value": 0.00058,
+        "prevalence": 0.022
       }
     ],
-    "cv_5fold_auc": 0.7762,
-    "fold_aucs": [
-      0.7784,
-      0.787,
-      0.7472,
-      0.7844,
-      0.7879
-    ],
-    "brier_score": 0.143,
-    "threshold_35": {
-      "threshold": 0.35,
-      "sensitivity": 0.5483,
-      "specificity": 0.8714,
-      "ppv": 0.5956,
-      "npv": 0.8481
-    },
-    "threshold_50": {
-      "threshold": 0.5,
-      "sensitivity": 0.3988,
-      "specificity": 0.9478,
-      "ppv": 0.7252,
-      "npv": 0.8202
-    },
     "roc_curve": [
       {
         "fpr": 0.0,
         "tpr": 0.0
       },
       {
-        "fpr": 0.0011,
-        "tpr": 0.0265
+        "fpr": 0.0109,
+        "tpr": 0.2165
       },
       {
-        "fpr": 0.0011,
-        "tpr": 0.0623
+        "fpr": 0.0232,
+        "tpr": 0.3454
       },
       {
-        "fpr": 0.0022,
-        "tpr": 0.0903
+        "fpr": 0.0407,
+        "tpr": 0.4253
       },
       {
-        "fpr": 0.0032,
-        "tpr": 0.1215
+        "fpr": 0.0933,
+        "tpr": 0.6186
       },
       {
-        "fpr": 0.0043,
-        "tpr": 0.1511
+        "fpr": 0.1269,
+        "tpr": 0.7062
       },
       {
-        "fpr": 0.0054,
-        "tpr": 0.1807
+        "fpr": 0.1937,
+        "tpr": 0.7938
       },
       {
-        "fpr": 0.0097,
-        "tpr": 0.2025
+        "fpr": 0.2699,
+        "tpr": 0.8737
       },
       {
-        "fpr": 0.0113,
-        "tpr": 0.2321
+        "fpr": 0.3295,
+        "tpr": 0.9149
       },
       {
-        "fpr": 0.014,
-        "tpr": 0.2586
+        "fpr": 0.3745,
+        "tpr": 0.9304
       },
       {
-        "fpr": 0.0178,
-        "tpr": 0.285
+        "fpr": 0.4328,
+        "tpr": 0.9485
       },
       {
-        "fpr": 0.021,
-        "tpr": 0.31
+        "fpr": 0.4863,
+        "tpr": 0.9562
       },
       {
-        "fpr": 0.0291,
-        "tpr": 0.324
+        "fpr": 0.5507,
+        "tpr": 0.9716
       },
       {
-        "fpr": 0.0344,
-        "tpr": 0.3442
+        "fpr": 0.6037,
+        "tpr": 0.9794
       },
       {
-        "fpr": 0.0409,
-        "tpr": 0.3598
+        "fpr": 0.6662,
+        "tpr": 0.9871
       },
       {
-        "fpr": 0.0474,
-        "tpr": 0.3847
+        "fpr": 0.7391,
+        "tpr": 0.9923
       },
       {
-        "fpr": 0.0527,
-        "tpr": 0.4019
-      },
-      {
-        "fpr": 0.0565,
-        "tpr": 0.4237
-      },
-      {
-        "fpr": 0.0614,
-        "tpr": 0.4486
-      },
-      {
-        "fpr": 0.0727,
-        "tpr": 0.4688
-      },
-      {
-        "fpr": 0.0818,
-        "tpr": 0.4829
-      },
-      {
-        "fpr": 0.0931,
-        "tpr": 0.4922
-      },
-      {
-        "fpr": 0.1033,
-        "tpr": 0.5093
-      },
-      {
-        "fpr": 0.1179,
-        "tpr": 0.5343
-      },
-      {
-        "fpr": 0.1356,
-        "tpr": 0.5514
-      },
-      {
-        "fpr": 0.1512,
-        "tpr": 0.5654
-      },
-      {
-        "fpr": 0.1642,
-        "tpr": 0.5841
-      },
-      {
-        "fpr": 0.1781,
-        "tpr": 0.595
-      },
-      {
-        "fpr": 0.1954,
-        "tpr": 0.6215
-      },
-      {
-        "fpr": 0.2088,
-        "tpr": 0.634
-      },
-      {
-        "fpr": 0.2277,
-        "tpr": 0.6526
-      },
-      {
-        "fpr": 0.254,
-        "tpr": 0.6745
-      },
-      {
-        "fpr": 0.2734,
-        "tpr": 0.69
-      },
-      {
-        "fpr": 0.3127,
-        "tpr": 0.7181
-      },
-      {
-        "fpr": 0.3558,
-        "tpr": 0.7445
-      },
-      {
-        "fpr": 0.401,
-        "tpr": 0.7664
-      },
-      {
-        "fpr": 0.4473,
-        "tpr": 0.7944
-      },
-      {
-        "fpr": 0.4871,
-        "tpr": 0.8053
-      },
-      {
-        "fpr": 0.5312,
-        "tpr": 0.824
-      },
-      {
-        "fpr": 0.6938,
-        "tpr": 0.9112
+        "fpr": 0.8608,
+        "tpr": 1.0
       },
       {
         "fpr": 1.0,
         "tpr": 1.0
       }
     ],
+    "pr_curve": [
+      {
+        "recall": 0.0,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0026,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.2268,
+        "precision": 0.7788
+      },
+      {
+        "recall": 0.3634,
+        "precision": 0.7231
+      },
+      {
+        "recall": 0.4407,
+        "precision": 0.6577
+      },
+      {
+        "recall": 0.6443,
+        "precision": 0.5435
+      },
+      {
+        "recall": 0.7397,
+        "precision": 0.4783
+      },
+      {
+        "recall": 0.8196,
+        "precision": 0.401
+      },
+      {
+        "recall": 0.8943,
+        "precision": 0.3618
+      },
+      {
+        "recall": 0.9201,
+        "precision": 0.3234
+      },
+      {
+        "recall": 0.9433,
+        "precision": 0.3007
+      },
+      {
+        "recall": 0.9562,
+        "precision": 0.2722
+      },
+      {
+        "recall": 0.9716,
+        "precision": 0.2522
+      },
+      {
+        "recall": 0.9768,
+        "precision": 0.2315
+      },
+      {
+        "recall": 0.9871,
+        "precision": 0.2168
+      },
+      {
+        "recall": 0.9923,
+        "precision": 0.1996
+      },
+      {
+        "recall": 0.9974,
+        "precision": 0.1771
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1552
+      }
+    ],
     "calibration": [
       {
         "bin": 1,
         "n": 312,
-        "mean_predicted": 0.0655,
-        "observed_rate": 0.0577
+        "mean_predicted": 0.0043,
+        "observed_rate": 0.0032
       },
       {
         "bin": 2,
-        "n": 312,
-        "mean_predicted": 0.0947,
-        "observed_rate": 0.125
+        "n": 313,
+        "mean_predicted": 0.0093,
+        "observed_rate": 0.0096
       },
       {
         "bin": 3,
         "n": 312,
-        "mean_predicted": 0.1156,
-        "observed_rate": 0.1474
+        "mean_predicted": 0.0193,
+        "observed_rate": 0.0224
       },
       {
         "bin": 4,
-        "n": 312,
-        "mean_predicted": 0.1474,
-        "observed_rate": 0.1506
+        "n": 313,
+        "mean_predicted": 0.0393,
+        "observed_rate": 0.0319
       },
       {
         "bin": 5,
         "n": 312,
-        "mean_predicted": 0.1985,
-        "observed_rate": 0.1603
+        "mean_predicted": 0.0833,
+        "observed_rate": 0.0737
       },
       {
         "bin": 6,
-        "n": 312,
-        "mean_predicted": 0.2717,
-        "observed_rate": 0.2596
+        "n": 313,
+        "mean_predicted": 0.1549,
+        "observed_rate": 0.1597
       },
       {
         "bin": 7,
         "n": 312,
-        "mean_predicted": 0.4127,
-        "observed_rate": 0.4006
+        "mean_predicted": 0.3083,
+        "observed_rate": 0.3237
       },
       {
         "bin": 8,
-        "n": 316,
-        "mean_predicted": 0.7403,
-        "observed_rate": 0.7468
+        "n": 313,
+        "mean_predicted": 0.6256,
+        "observed_rate": 0.6166
+      }
+    ],
+    "decision_curve": [
+      {
+        "threshold": 0.05,
+        "net_benefit_model": 0.1277,
+        "net_benefit_all": 0.1107,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "net_benefit_model": 0.1126,
+        "net_benefit_all": 0.0613,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.15,
+        "net_benefit_model": 0.0941,
+        "net_benefit_all": 0.0061,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "net_benefit_model": 0.0855,
+        "net_benefit_all": -0.056,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "net_benefit_model": 0.0736,
+        "net_benefit_all": -0.1264,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "net_benefit_model": 0.0639,
+        "net_benefit_all": -0.2069,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.35,
+        "net_benefit_model": 0.0533,
+        "net_benefit_all": -0.2997,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "net_benefit_model": 0.044,
+        "net_benefit_all": -0.408,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.45,
+        "net_benefit_model": 0.0388,
+        "net_benefit_all": -0.536,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "net_benefit_model": 0.0344,
+        "net_benefit_all": -0.6896,
+        "net_benefit_none": 0.0
+      }
+    ],
+    "fairness_threshold": 0.2,
+    "fairness_audit": [
+      {
+        "subgroup": "Age 30–39",
+        "subgroup_fa": "سنین ۳۰ تا ۳۹",
+        "n": 963,
+        "outcome_rate": 0.1734,
+        "auc": 0.8967,
+        "sensitivity_at_20": 0.8263,
+        "specificity_at_20": 0.8367
+      },
+      {
+        "subgroup": "Age 40–49",
+        "subgroup_fa": "سنین ۴۰ تا ۴۹",
+        "n": 778,
+        "outcome_rate": 0.1864,
+        "auc": 0.8567,
+        "sensitivity_at_20": 0.7517,
+        "specificity_at_20": 0.793
+      },
+      {
+        "subgroup": "Age 50–59",
+        "subgroup_fa": "سنین ۵۰ تا ۵۹",
+        "n": 759,
+        "outcome_rate": 0.1001,
+        "auc": 0.893,
+        "sensitivity_at_20": 0.6842,
+        "specificity_at_20": 0.8829
+      },
+      {
+        "subgroup": "University Degree",
+        "subgroup_fa": "تحصیلات دانشگاهی",
+        "n": 616,
+        "outcome_rate": 0.1542,
+        "auc": 0.8635,
+        "sensitivity_at_20": 0.7684,
+        "specificity_at_20": 0.8292
+      },
+      {
+        "subgroup": "No University Degree",
+        "subgroup_fa": "بدون مدرک دانشگاهی",
+        "n": 1884,
+        "outcome_rate": 0.1555,
+        "auc": 0.8919,
+        "sensitivity_at_20": 0.7713,
+        "specificity_at_20": 0.8416
+      },
+      {
+        "subgroup": "Employed (Full/Part)",
+        "subgroup_fa": "شاغل",
+        "n": 1290,
+        "outcome_rate": 0.1488,
+        "auc": 0.8771,
+        "sensitivity_at_20": 0.776,
+        "specificity_at_20": 0.8342
+      },
+      {
+        "subgroup": "Unemployed",
+        "subgroup_fa": "خانه‌دار / غیرشاغل",
+        "n": 1210,
+        "outcome_rate": 0.162,
+        "auc": 0.8932,
+        "sensitivity_at_20": 0.7653,
+        "specificity_at_20": 0.8432
+      },
+      {
+        "subgroup": "Married",
+        "subgroup_fa": "متأهل",
+        "n": 1653,
+        "outcome_rate": 0.167,
+        "auc": 0.8837,
+        "sensitivity_at_20": 0.7862,
+        "specificity_at_20": 0.8243
+      }
+    ]
+  },
+  "hark_model": {
+    "n_samples": 2500,
+    "seed": 20261129,
+    "any_ipv_rate": 0.5368,
+    "overall_mental_illness": 0.2472,
+    "mental_illness_given_ipv": 0.3666,
+    "mental_illness_no_ipv": 0.1088,
+    "intercept": -2.5733,
+    "cv_5fold_auc": 0.7724,
+    "cv_5fold_pr_auc": 0.5655,
+    "brier_score": 0.148,
+    "coefficients": [
+      {
+        "key": "hark_humiliation",
+        "group": "ipv",
+        "protective": false,
+        "en": "Psychological Abuse / Humiliation (HARK-H)",
+        "fa": "خشونت روانی و تحقیر (HARK-H)",
+        "hint_en": "Humiliated, belittled, or emotionally abused by partner",
+        "hint_fa": "تحقیر، سرزنش مداوم یا آزار عاطفی توسط همسر در یک سال گذشته",
+        "beta": 0.8438,
+        "aor": 2.33,
+        "ci_low": 1.85,
+        "ci_high": 2.92,
+        "p_value": 0.0,
+        "prevalence": 0.21
+      },
+      {
+        "key": "hark_afraid",
+        "group": "ipv",
+        "protective": false,
+        "en": "Fear of Partner / Coercive Threat (HARK-A)",
+        "fa": "ترس از همسر یا تهدید (HARK-A)",
+        "hint_en": "Felt afraid of partner or ex-partner in past year",
+        "hint_fa": "احساس ترس از همسر یا تهدید به آسیب در یک سال گذشته",
+        "beta": 0.9065,
+        "aor": 2.48,
+        "ci_low": 1.93,
+        "ci_high": 3.17,
+        "p_value": 0.0,
+        "prevalence": 0.1688
+      },
+      {
+        "key": "hark_sexual",
+        "group": "ipv",
+        "protective": false,
+        "en": "Sexual Violence / Coercion (HARK-R)",
+        "fa": "خشونت یا اجبار جنسی (HARK-R)",
+        "hint_en": "Pressured or forced into sexual activity by partner",
+        "hint_fa": "اجبار یا فشار برای رابطه جنسی بدون رضایت",
+        "beta": 1.2943,
+        "aor": 3.65,
+        "ci_low": 2.69,
+        "ci_high": 4.95,
+        "p_value": 0.0,
+        "prevalence": 0.094
+      },
+      {
+        "key": "hark_physical",
+        "group": "ipv",
+        "protective": false,
+        "en": "Physical Violence (HARK-K)",
+        "fa": "خشونت فیزیکی (HARK-K)",
+        "hint_en": "Hit, slapped, kicked, or physically hurt by partner",
+        "hint_fa": "ضرب‌وشتم، هل دادن یا آسیب جسمی توسط همسر",
+        "beta": 1.0218,
+        "aor": 2.78,
+        "ci_low": 2.16,
+        "ci_high": 3.58,
+        "p_value": 0.0,
+        "prevalence": 0.15
+      },
+      {
+        "key": "economic_control",
+        "group": "ipv",
+        "protective": false,
+        "en": "Economic Abuse / Financial Restriction",
+        "fa": "خشونت اقتصادی و محدودیت مالی",
+        "hint_en": "Restricted from work, income, or essential household funds",
+        "hint_fa": "ممانعت از اشتغال یا محدود کردن دسترسی به منابع مالی ضروری",
+        "beta": 0.7976,
+        "aor": 2.22,
+        "ci_low": 1.76,
+        "ci_high": 2.8,
+        "p_value": 0.0,
+        "prevalence": 0.202
+      },
+      {
+        "key": "childhood_violence",
+        "group": "social",
+        "protective": false,
+        "en": "Childhood Exposure to Family Violence",
+        "fa": "سابقه خشونت خانوادگی در کودکی",
+        "hint_en": "Witnessed or experienced domestic violence during childhood",
+        "hint_fa": "مشاهده یا تجربه خشونت خانگی در دوران کودکی",
+        "beta": 0.5565,
+        "aor": 1.74,
+        "ci_low": 1.38,
+        "ci_high": 2.2,
+        "p_value": 0.0,
+        "prevalence": 0.2256
+      },
+      {
+        "key": "partner_substance",
+        "group": "social",
+        "protective": false,
+        "en": "Partner Substance / Alcohol Misuse",
+        "fa": "مصرف مواد یا الکل در همسر",
+        "hint_en": "Partner has problematic alcohol or substance use",
+        "hint_fa": "سابقه مصرف مواد مخدر یا الکل در همسر",
+        "beta": 0.5777,
+        "aor": 1.78,
+        "ci_low": 1.39,
+        "ci_high": 2.29,
+        "p_value": 1e-05,
+        "prevalence": 0.1716
+      },
+      {
+        "key": "low_social_support",
+        "group": "social",
+        "protective": false,
+        "en": "Low Social / Family Support",
+        "fa": "حمایت اجتماعی و خانوادگی پایین",
+        "hint_en": "Isolated or lacking trusted family/community support",
+        "hint_fa": "انزوای اجتماعی یا نبود شبکه حمایتی مطمئن در خانواده و دوستان",
+        "beta": 0.7044,
+        "aor": 2.02,
+        "ci_low": 1.64,
+        "ci_high": 2.49,
+        "p_value": 0.0,
+        "prevalence": 0.342
+      },
+      {
+        "key": "unemployed_dependent",
+        "group": "social",
+        "protective": false,
+        "en": "Financial Dependence / Unemployment",
+        "fa": "وابستگی مالی یا عدم اشتغال",
+        "hint_en": "Economically dependent on partner or unemployed",
+        "hint_fa": "وابستگی اقتصادی کامل به همسر یا بیکاری",
+        "beta": 0.2767,
+        "aor": 1.32,
+        "ci_low": 1.07,
+        "ci_high": 1.62,
+        "p_value": 0.00805,
+        "prevalence": 0.4624
+      },
+      {
+        "key": "higher_education",
+        "group": "social",
+        "protective": true,
+        "en": "Higher Education (University Degree — Protective)",
+        "fa": "تحصیلات دانشگاهی (عامل محافظتی)",
+        "hint_en": "Completed university degree (lower baseline odds)",
+        "hint_fa": "دارای مدرک دانشگاهی (همراه با نسبت شانس پایه کمتر)",
+        "beta": -0.3038,
+        "aor": 0.74,
+        "ci_low": 0.6,
+        "ci_high": 0.91,
+        "p_value": 0.00441,
+        "prevalence": 0.4236
+      }
+    ],
+    "roc_curve": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0069,
+        "tpr": 0.0761
+      },
+      {
+        "fpr": 0.0128,
+        "tpr": 0.1553
+      },
+      {
+        "fpr": 0.0255,
+        "tpr": 0.2233
+      },
+      {
+        "fpr": 0.0399,
+        "tpr": 0.2816
+      },
+      {
+        "fpr": 0.0563,
+        "tpr": 0.335
+      },
+      {
+        "fpr": 0.0728,
+        "tpr": 0.3883
+      },
+      {
+        "fpr": 0.0935,
+        "tpr": 0.4369
+      },
+      {
+        "fpr": 0.1174,
+        "tpr": 0.4871
+      },
+      {
+        "fpr": 0.1467,
+        "tpr": 0.5437
+      },
+      {
+        "fpr": 0.1791,
+        "tpr": 0.5858
+      },
+      {
+        "fpr": 0.2242,
+        "tpr": 0.6262
+      },
+      {
+        "fpr": 0.2736,
+        "tpr": 0.6812
+      },
+      {
+        "fpr": 0.3146,
+        "tpr": 0.7314
+      },
+      {
+        "fpr": 0.3757,
+        "tpr": 0.767
+      },
+      {
+        "fpr": 0.4803,
+        "tpr": 0.822
+      },
+      {
+        "fpr": 0.6164,
+        "tpr": 0.8883
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "pr_curve": [
+      {
+        "recall": 0.0,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0016,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0841,
+        "precision": 0.8
+      },
+      {
+        "recall": 0.1634,
+        "precision": 0.7829
+      },
+      {
+        "recall": 0.2314,
+        "precision": 0.7259
+      },
+      {
+        "recall": 0.2929,
+        "precision": 0.6779
+      },
+      {
+        "recall": 0.3511,
+        "precision": 0.6517
+      },
+      {
+        "recall": 0.4061,
+        "precision": 0.6213
+      },
+      {
+        "recall": 0.4595,
+        "precision": 0.5954
+      },
+      {
+        "recall": 0.5162,
+        "precision": 0.5596
+      },
+      {
+        "recall": 0.5696,
+        "precision": 0.5358
+      },
+      {
+        "recall": 0.6117,
+        "precision": 0.4909
+      },
+      {
+        "recall": 0.6634,
+        "precision": 0.4576
+      },
+      {
+        "recall": 0.7217,
+        "precision": 0.4377
+      },
+      {
+        "recall": 0.7621,
+        "precision": 0.4103
+      },
+      {
+        "recall": 0.8172,
+        "precision": 0.3681
+      },
+      {
+        "recall": 0.8851,
+        "precision": 0.3235
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.2472
+      }
+    ],
+    "calibration": [
+      {
+        "bin": 1,
+        "n": 312,
+        "mean_predicted": 0.0607,
+        "observed_rate": 0.0577
+      },
+      {
+        "bin": 2,
+        "n": 313,
+        "mean_predicted": 0.085,
+        "observed_rate": 0.0895
+      },
+      {
+        "bin": 3,
+        "n": 312,
+        "mean_predicted": 0.117,
+        "observed_rate": 0.141
+      },
+      {
+        "bin": 4,
+        "n": 313,
+        "mean_predicted": 0.1527,
+        "observed_rate": 0.131
+      },
+      {
+        "bin": 5,
+        "n": 312,
+        "mean_predicted": 0.2083,
+        "observed_rate": 0.2083
+      },
+      {
+        "bin": 6,
+        "n": 313,
+        "mean_predicted": 0.2831,
+        "observed_rate": 0.262
+      },
+      {
+        "bin": 7,
+        "n": 312,
+        "mean_predicted": 0.4028,
+        "observed_rate": 0.4263
+      },
+      {
+        "bin": 8,
+        "n": 313,
+        "mean_predicted": 0.6675,
+        "observed_rate": 0.6613
+      }
+    ],
+    "decision_curve": [
+      {
+        "threshold": 0.05,
+        "net_benefit_model": 0.2076,
+        "net_benefit_all": 0.2076,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "net_benefit_model": 0.1704,
+        "net_benefit_all": 0.1636,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.15,
+        "net_benefit_model": 0.1399,
+        "net_benefit_all": 0.1144,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "net_benefit_model": 0.1207,
+        "net_benefit_all": 0.059,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "net_benefit_model": 0.0995,
+        "net_benefit_all": -0.0037,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "net_benefit_model": 0.0872,
+        "net_benefit_all": -0.0754,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.35,
+        "net_benefit_model": 0.0737,
+        "net_benefit_all": -0.1582,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "net_benefit_model": 0.0608,
+        "net_benefit_all": -0.2547,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.45,
+        "net_benefit_model": 0.0516,
+        "net_benefit_all": -0.3687,
+        "net_benefit_none": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "net_benefit_model": 0.0404,
+        "net_benefit_all": -0.5056,
+        "net_benefit_none": 0.0
       }
     ],
     "fairness_audit": [
       {
-        "subgroup": "Age 18\u201329",
-        "n": 833,
-        "outcome_rate": 0.2581,
-        "auc": 0.761,
-        "sensitivity_at_35": 0.5163,
-        "specificity_at_35": 0.8738
+        "subgroup": "Age 18–29",
+        "subgroup_fa": "سنین ۱۸ تا ۲۹",
+        "n": 621,
+        "outcome_rate": 0.2544,
+        "auc": 0.81,
+        "sensitivity_at_35": 0.5443,
+        "specificity_at_35": 0.892
       },
       {
-        "subgroup": "Age 30\u201344",
-        "n": 1351,
-        "outcome_rate": 0.262,
-        "auc": 0.7821,
-        "sensitivity_at_35": 0.5621,
-        "specificity_at_35": 0.8766
+        "subgroup": "Age 30–44",
+        "subgroup_fa": "سنین ۳۰ تا ۴۴",
+        "n": 818,
+        "outcome_rate": 0.2567,
+        "auc": 0.747,
+        "sensitivity_at_35": 0.5095,
+        "specificity_at_35": 0.8651
       },
       {
-        "subgroup": "Age 45\u201365",
-        "n": 316,
-        "outcome_rate": 0.231,
-        "auc": 0.7937,
-        "sensitivity_at_35": 0.5753,
-        "specificity_at_35": 0.8436
+        "subgroup": "Age 45–65",
+        "subgroup_fa": "سنین ۴۵ تا ۶۵",
+        "n": 1061,
+        "outcome_rate": 0.2356,
+        "auc": 0.7701,
+        "sensitivity_at_35": 0.508,
+        "specificity_at_35": 0.852
       },
       {
         "subgroup": "Urban Residence",
-        "n": 1792,
-        "outcome_rate": 0.2455,
-        "auc": 0.7785,
-        "sensitivity_at_35": 0.5273,
-        "specificity_at_35": 0.8772
+        "subgroup_fa": "ساکن شهر",
+        "n": 1734,
+        "outcome_rate": 0.2376,
+        "auc": 0.7594,
+        "sensitivity_at_35": 0.5073,
+        "specificity_at_35": 0.8593
       },
       {
         "subgroup": "Rural Residence",
-        "n": 708,
-        "outcome_rate": 0.2853,
-        "auc": 0.7695,
-        "sensitivity_at_35": 0.5941,
-        "specificity_at_35": 0.8557
+        "subgroup_fa": "ساکن روستا",
+        "n": 766,
+        "outcome_rate": 0.2689,
+        "auc": 0.7997,
+        "sensitivity_at_35": 0.5388,
+        "specificity_at_35": 0.8821
       },
       {
         "subgroup": "University Degree",
-        "n": 1035,
-        "outcome_rate": 0.1826,
-        "auc": 0.7451,
-        "sensitivity_at_35": 0.3862,
-        "specificity_at_35": 0.9255
+        "subgroup_fa": "تحصیلات دانشگاهی",
+        "n": 1059,
+        "outcome_rate": 0.2181,
+        "auc": 0.7767,
+        "sensitivity_at_35": 0.4372,
+        "specificity_at_35": 0.8853
       },
       {
         "subgroup": "No University Degree",
-        "n": 1465,
-        "outcome_rate": 0.3092,
-        "auc": 0.7758,
-        "sensitivity_at_35": 0.6159,
-        "specificity_at_35": 0.8261
+        "subgroup_fa": "بدون مدرک دانشگاهی",
+        "n": 1441,
+        "outcome_rate": 0.2686,
+        "auc": 0.768,
+        "sensitivity_at_35": 0.5659,
+        "specificity_at_35": 0.851
       }
     ]
   }
